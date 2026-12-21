@@ -6,10 +6,12 @@ import {
   Manrope,
 } from "next/font/google";
 
+import { GlobalAmbientBackground } from "@/components/animations/GlobalAmbientBackground";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -96,8 +98,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#030405",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#080D18" },
+  ],
+  colorScheme: "light dark",
 };
 
 function buildPersonSchema() {
@@ -142,43 +147,50 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       id="top"
       lang="en"
-      className={`dark ${manrope.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}
+      suppressHydrationWarning
+      className={`${manrope.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}
     >
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-electric focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-[#020607]"
-        >
-          Skip to content
-        </a>
+        <ThemeProvider>
+          <GlobalAmbientBackground />
 
-        <SmoothScroll />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-accent-foreground"
+          >
+            Skip to content
+          </a>
 
-        <Suspense
-          fallback={
-            <div
-              aria-hidden="true"
-              className="fixed inset-x-0 top-0 z-50 h-20"
-            />
-          }
-        >
-          <Navbar />
-        </Suspense>
+          <SmoothScroll />
 
-        <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
-          <Suspense fallback={children}>
-            <PageTransition>{children}</PageTransition>
+          <Suspense
+            fallback={
+              <div
+                aria-hidden="true"
+                className="fixed inset-x-0 top-0 z-50 h-20"
+              />
+            }
+          >
+            <Navbar />
           </Suspense>
-        </main>
 
-        <Footer />
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="relative z-10 outline-none"
+          >
+            <Suspense fallback={children}>
+              <PageTransition>{children}</PageTransition>
+            </Suspense>
+          </main>
 
-        <div className="noise-overlay" aria-hidden="true" />
+          <Footer />
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: personSchema }}
-        />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: personSchema }}
+          />
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -27,7 +27,7 @@ export function SectionHeading({
     <div className={cn(centered && "flex flex-col items-center text-center", className)}>
       <Reveal y={14}>
         <p className="eyebrow flex items-center gap-3">
-          <span className="h-px w-8 bg-electric/70" aria-hidden="true" />
+          <span className="h-px w-8 bg-accent" aria-hidden="true" />
           {eyebrow}
         </p>
       </Reveal>

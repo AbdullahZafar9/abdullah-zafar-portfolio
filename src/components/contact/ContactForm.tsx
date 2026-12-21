@@ -262,15 +262,15 @@ export function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="flex min-h-[30rem] flex-col items-start justify-center rounded-2xl border border-line bg-[#06090d] p-8 sm:p-10 lg:p-12"
+        className="glass-panel flex min-h-[30rem] flex-col items-start justify-center rounded-2xl p-8 sm:p-10 lg:p-12"
       >
         <span
           aria-hidden="true"
-          className="inline-flex size-14 items-center justify-center rounded-full border border-aqua/30 bg-aqua/[0.08] text-aqua"
+          className="inline-flex size-14 items-center justify-center rounded-full border border-success/30 bg-success/10 text-success"
         >
           <CheckCircle2 className="size-6" />
         </span>
-        <p className="eyebrow mt-7 text-aqua">Server confirmed</p>
+        <p className="eyebrow mt-7 text-success">Server confirmed</p>
         <h2 className="mt-4 text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.04em] text-foreground">
           Message sent.
         </h2>
@@ -295,13 +295,13 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-[#06090d] p-6 sm:p-8 lg:p-10">
+    <div className="glass-panel rounded-2xl p-6 sm:p-8 lg:p-10">
       <div className="flex items-center justify-between gap-4">
-        <p className="eyebrow text-electric">Send a message</p>
+        <p className="eyebrow text-accent-text">Send a message</p>
         <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
           <span
             aria-hidden="true"
-            className="size-1.5 rounded-full bg-aqua shadow-[0_0_10px_rgba(0,255,198,0.8)]"
+            className="size-1.5 rounded-full bg-success shadow-[0_0_0_3px_var(--success-soft)]"
           />
           Secure form
         </span>
@@ -312,7 +312,7 @@ export function ContactForm() {
           <div
             id={ids.formError}
             role="alert"
-            className="mb-7 flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/[0.07] px-4 py-3.5 text-sm leading-relaxed text-[#ffc2c8]"
+            className="mb-7 flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/[0.07] px-4 py-3.5 text-sm leading-relaxed text-destructive"
           >
             <AlertCircle
               aria-hidden="true"

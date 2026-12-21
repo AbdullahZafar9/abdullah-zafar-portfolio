@@ -209,7 +209,7 @@ export function FeaturedProjects() {
                   </h3>
 
                   {project.focus ? (
-                    <p className="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-electric/85">
+                    <p className="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-accent-text">
                       {project.focus}
                     </p>
                   ) : null}
@@ -225,11 +225,11 @@ export function FeaturedProjects() {
                     {project.stack.map((item) => (
                       <li
                         key={item}
-                        className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-foreground/70"
+                        className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-foreground-secondary"
                       >
                         <span
                           aria-hidden="true"
-                          className="size-1 rounded-full bg-electric/70"
+                          className="size-1 rounded-full bg-accent/80"
                         />
                         {item}
                       </li>
@@ -257,7 +257,7 @@ export function FeaturedProjects() {
             data-project-panel
             className="featured-end-panel flex w-full flex-col justify-center gap-5 lg:py-10"
           >
-            <p className="eyebrow text-electric">The full picture</p>
+            <p className="eyebrow text-accent-text">The full picture</p>
             <h3 className="display-title text-4xl text-foreground xl:text-[3.25rem]">
               More detail lives inside each case study.
             </h3>

@@ -16,10 +16,10 @@ interface ProjectCoverProps {
 }
 
 const ACCENTS: Record<CoverTheme, { primary: string; secondary: string }> = {
-  marketplace: { primary: "#00E5FF", secondary: "#00FFC6" },
-  editorial: { primary: "#00FFC6", secondary: "#8BE8FF" },
+  marketplace: { primary: "#42D9F5", secondary: "#52E0B1" },
+  editorial: { primary: "#52E0B1", secondary: "#7FA8FF" },
   dining: { primary: "#FFB35C", secondary: "#FFD9A6" },
-  "mobile-ml": { primary: "#00FFC6", secondary: "#00E5FF" },
+  "mobile-ml": { primary: "#52E0B1", secondary: "#42D9F5" },
 };
 
 function CoverArtwork({
@@ -367,39 +367,39 @@ export function ProjectCover({
       {coverImage ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,4,5,0.78)_0%,rgba(3,4,5,0.34)_22%,rgba(3,4,5,0)_46%,rgba(3,4,5,0)_54%,rgba(3,4,5,0.9)_100%)]"
+          className="cover-scrim pointer-events-none absolute inset-0"
         />
       ) : (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(3,4,5,0.02)_0%,rgba(3,4,5,0)_42%,rgba(3,4,5,0.86)_100%)]"
+          className="cover-scrim-art pointer-events-none absolute inset-0"
         />
       )}
 
       <div className="absolute left-5 top-5 flex items-center gap-2.5 sm:left-6 sm:top-6">
         <span
           aria-hidden="true"
-          className="size-1.5 rounded-full bg-electric shadow-[0_0_10px_rgba(0,229,255,0.9)]"
+          className="size-1.5 rounded-full bg-on-media-accent shadow-[0_0_10px_var(--on-media-glow)]"
         />
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/70 sm:text-[10px]">
+        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-on-media-muted sm:text-[10px]">
           {category}
         </span>
       </div>
 
       {index ? (
-        <span className="absolute right-5 top-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 sm:right-6 sm:top-6">
+        <span className="absolute right-5 top-5 font-mono text-[10px] uppercase tracking-[0.2em] text-on-media-muted sm:right-6 sm:top-6">
           {index}
         </span>
       ) : null}
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
         <div>
-          <p className="font-serif text-[2.2rem] leading-none italic tracking-[-0.01em] text-white sm:text-[2.9rem]">
+          <p className="font-serif text-[2.2rem] leading-none italic tracking-[-0.01em] text-on-media sm:text-[2.9rem]">
             {name}
-            <span className="text-electric">.</span>
+            <span className="text-on-media-accent">.</span>
           </p>
           {focus ? (
-            <p className="mt-2.5 max-w-md font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-white/55">
+            <p className="mt-2.5 max-w-md font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-on-media-muted">
               {focus}
             </p>
           ) : null}

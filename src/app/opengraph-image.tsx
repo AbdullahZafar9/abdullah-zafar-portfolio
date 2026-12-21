@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           height: "100%",
           padding: "72px 80px",
           overflow: "hidden",
-          background: "#030405",
-          color: "#F5F7FA",
+          background: "#080D18",
+          color: "#F5F7FF",
           fontFamily: "Arial, sans-serif",
         }}
       >
@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
             height: "760px",
             borderRadius: "999px",
             background:
-              "radial-gradient(circle, rgba(0,229,255,0.24) 0%, rgba(0,255,198,0.08) 38%, rgba(3,4,5,0) 68%)",
+              "radial-gradient(circle, rgba(66,217,245,0.24) 0%, rgba(82,224,177,0.08) 38%, rgba(8,13,24,0) 68%)",
           }}
         />
         <div
@@ -45,7 +45,7 @@ export default function OpenGraphImage() {
             height: "720px",
             borderRadius: "999px",
             background:
-              "radial-gradient(circle, rgba(0,140,190,0.18) 0%, rgba(3,4,5,0) 66%)",
+              "radial-gradient(circle, rgba(101,139,255,0.22) 0%, rgba(8,13,24,0) 66%)",
           }}
         />
 
@@ -63,7 +63,7 @@ export default function OpenGraphImage() {
                 width: "12px",
                 height: "12px",
                 borderRadius: "999px",
-                background: "#00E5FF",
+                background: "#42D9F5",
               }}
             />
             <span
@@ -71,7 +71,7 @@ export default function OpenGraphImage() {
                 fontSize: "17px",
                 letterSpacing: "0.24em",
                 textTransform: "uppercase",
-                color: "#929BA8",
+                color: "#B5C0D2",
               }}
             >
               Full-Stack Developer
@@ -81,7 +81,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "17px",
               letterSpacing: "0.12em",
-              color: "#929BA8",
+              color: "#B5C0D2",
             }}
           >
             PORTFOLIO / 2026
@@ -112,7 +112,7 @@ export default function OpenGraphImage() {
               display: "flex",
               fontSize: "36px",
               lineHeight: 1.25,
-              color: "#929BA8",
+              color: "#B5C0D2",
               maxWidth: "900px",
             }}
           >
@@ -126,14 +126,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "1px solid rgba(245,247,255,0.14)",
             paddingTop: "28px",
             fontSize: "18px",
-            color: "#929BA8",
+            color: "#B5C0D2",
           }}
         >
           <span>Web Platforms · SaaS · Media · Mobile ML</span>
-          <span style={{ color: "#00E5FF" }}>Next.js · Three.js · TypeScript</span>
+          <span style={{ color: "#42D9F5" }}>Next.js · Three.js · TypeScript</span>
         </div>
       </div>
     ),

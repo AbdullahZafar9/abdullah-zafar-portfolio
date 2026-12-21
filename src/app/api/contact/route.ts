@@ -106,21 +106,21 @@ function buildOwnerEmail({
   ].join("\n");
 
   const html = `
-    <div style="background:#030405;padding:32px;font-family:Arial,Helvetica,sans-serif;color:#e8edf2;">
-      <div style="max-width:560px;margin:0 auto;background:#090d12;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;">
-        <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#00e5ff;">Portfolio enquiry</p>
-        <h1 style="margin:0 0 22px;font-size:22px;line-height:1.3;color:#f5f7fa;">${escapeHtml(subject)}</h1>
+    <div style="background:#080d18;padding:32px;font-family:Arial,Helvetica,sans-serif;color:#f5f7ff;">
+      <div style="max-width:560px;margin:0 auto;background:#101827;border:1px solid rgba(245,247,255,0.12);border-radius:16px;padding:28px;">
+        <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#42d9f5;">Portfolio enquiry</p>
+        <h1 style="margin:0 0 22px;font-size:22px;line-height:1.3;color:#f5f7ff;">${escapeHtml(subject)}</h1>
         <table role="presentation" style="width:100%;border-collapse:collapse;margin-bottom:22px;">
           <tr>
-            <td style="padding:8px 0;font-size:12px;color:#929ba8;width:72px;">Name</td>
-            <td style="padding:8px 0;font-size:14px;color:#f5f7fa;">${escapeHtml(name)}</td>
+            <td style="padding:8px 0;font-size:12px;color:#b5c0d2;width:72px;">Name</td>
+            <td style="padding:8px 0;font-size:14px;color:#f5f7ff;">${escapeHtml(name)}</td>
           </tr>
           <tr>
-            <td style="padding:8px 0;font-size:12px;color:#929ba8;">Email</td>
-            <td style="padding:8px 0;font-size:14px;color:#f5f7fa;"><a href="mailto:${escapeHtml(email)}" style="color:#00e5ff;text-decoration:none;">${escapeHtml(email)}</a></td>
+            <td style="padding:8px 0;font-size:12px;color:#b5c0d2;">Email</td>
+            <td style="padding:8px 0;font-size:14px;color:#f5f7ff;"><a href="mailto:${escapeHtml(email)}" style="color:#42d9f5;text-decoration:none;">${escapeHtml(email)}</a></td>
           </tr>
         </table>
-        <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;font-size:15px;line-height:1.75;color:#d7dee6;">
+        <div style="border-top:1px solid rgba(245,247,255,0.12);padding-top:20px;font-size:15px;line-height:1.75;color:#dce3ef;">
           ${multilineHtml(message)}
         </div>
       </div>

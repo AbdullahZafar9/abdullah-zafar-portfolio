@@ -167,8 +167,8 @@ export default function AboutPage() {
 
             <div className="space-y-6 lg:col-span-5">
               <Reveal delay={0.06} y={22}>
-                <figure className="overflow-hidden rounded-2xl border border-line bg-white/[0.018]">
-                  <div className="relative aspect-[5/4] overflow-hidden bg-[#dfe5ec]">
+                <figure className="glass-panel overflow-hidden rounded-2xl">
+                  <div className="relative aspect-[5/4] overflow-hidden bg-background-secondary">
                     <Image
                       src="/images/profile/abdullah-zafar.webp"
                       alt="Portrait of Abdullah Zafar"
@@ -190,7 +190,7 @@ export default function AboutPage() {
               </Reveal>
 
               <Reveal delay={0.1} y={22}>
-                <div className="rounded-2xl border border-line bg-white/[0.018] p-6 sm:p-8">
+                <div className="surface-card rounded-2xl p-6 sm:p-8">
                   <p className="eyebrow">At a glance</p>
 
                   <dl className="mt-7 space-y-6">

@@ -17,12 +17,97 @@ const ParticleScene = dynamic(() => import("./particles/ParticleScene"), {
   ssr: false,
 });
 
+type ParticleBlending = "additive" | "normal";
+
+interface ParticleThemePalette {
+  mode: "dark" | "light";
+  primary: string;
+  secondary: string;
+  highlight: string;
+  blending: ParticleBlending;
+}
+
+const DARK_PARTICLE_PALETTE: ParticleThemePalette = {
+  mode: "dark",
+  primary: "#42D9F5",
+  secondary: "#52E0B1",
+  highlight: "#7FA8FF",
+  blending: "additive",
+};
+
+const LIGHT_PARTICLE_PALETTE: ParticleThemePalette = {
+  mode: "light",
+  primary: "#087EAA",
+  secondary: "#0E8F7D",
+  highlight: "#1E56A0",
+  blending: "normal",
+};
+
+function readThemeParticlePalette(): ParticleThemePalette {
+  if (typeof window === "undefined") return DARK_PARTICLE_PALETTE;
+
+  const root = document.documentElement;
+  const isLight = !root.classList.contains("dark");
+  const fallback = isLight ? LIGHT_PARTICLE_PALETTE : DARK_PARTICLE_PALETTE;
+  const styles = window.getComputedStyle(root);
+  const read = (name: string, value: string) =>
+    styles.getPropertyValue(name).trim() || value;
+
+  return {
+    mode: isLight ? "light" : "dark",
+    primary: read("--particle-primary", fallback.primary),
+    secondary: read("--particle-secondary", fallback.secondary),
+    highlight: read("--particle-highlight", fallback.highlight),
+    blending: isLight ? "normal" : "additive",
+  };
+}
+
+function palettesMatch(a: ParticleThemePalette, b: ParticleThemePalette) {
+  return (
+    a.mode === b.mode &&
+    a.primary === b.primary &&
+    a.secondary === b.secondary &&
+    a.highlight === b.highlight
+  );
+}
+
+/**
+ * Reads the particle palette from CSS tokens and follows theme class changes
+ * on <html>. No particle geometry is rebuilt when the theme switches.
+ */
+function useParticleThemePalette() {
+  const [palette, setPalette] = useState<ParticleThemePalette>(
+    DARK_PARTICLE_PALETTE,
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      const next = readThemeParticlePalette();
+      setPalette((previous) =>
+        palettesMatch(previous, next) ? previous : next,
+      );
+    };
+
+    sync();
+
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return palette;
+}
+
 export interface ParticleBackgroundProps {
   /** Base particle count for a capable desktop device. Lower tiers scale down. */
   particleCount?: number;
-  /** Primary particle colour (hex). */
+  /** Optional primary particle colour override (hex). Defaults to theme token. */
   color?: string;
-  /** Secondary mixing colour (hex). */
+  /** Optional secondary mixing colour override (hex). Defaults to theme token. */
   secondaryColor?: string;
   /** Overall luminance multiplier. */
   intensity?: number;
@@ -146,8 +231,8 @@ class ParticleBoundary extends Component<
  */
 export function ParticleBackground({
   particleCount = 5200,
-  color = "#00E5FF",
-  secondaryColor = "#00FFC6",
+  color,
+  secondaryColor,
   intensity = 1,
   interactionStrength = 1,
   speed = 1,
@@ -159,6 +244,7 @@ export function ParticleBackground({
   const containerRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef<ParticlePointerState>({ x: 0, y: 0, active: 0 });
   const remountTimer = useRef<number | null>(null);
+  const palette = useParticleThemePalette();
 
   const [runtime, setRuntime] = useState<RuntimeCapabilities>(INITIAL_RUNTIME);
   const [inView, setInView] = useState(true);
@@ -367,11 +453,21 @@ export function ParticleBackground({
   const active = inView && pageVisible;
   const animated = !runtime.reducedMotion;
 
+  // Light mode composites the field with normal blending over a pale backdrop,
+  // so it needs slightly more alpha and luminance to keep the strands legible.
+  const tunedIntensity =
+    palette.mode === "light" ? intensity * 1.18 : intensity;
+  const tunedOpacity =
+    palette.mode === "light" ? Math.min(1, opacity * 1.12) : opacity;
+  const primaryColor = color ?? palette.primary;
+  const secondaryParticleColor = secondaryColor ?? palette.secondary;
+
   return (
     <div
       ref={containerRef}
       aria-hidden="true"
       data-particle-state={showCanvas ? "live" : "fallback"}
+      data-particle-theme={palette.mode}
       className={cn(
         "pointer-events-none absolute inset-0 overflow-hidden select-none",
         className,
@@ -380,10 +476,10 @@ export function ParticleBackground({
       <div
         className="absolute inset-0 transition-opacity duration-1000 ease-out"
         style={{
-          opacity: showCanvas ? 0 : opacity,
+          opacity: showCanvas ? 0 : tunedOpacity,
           filter: "blur(6px)",
           background:
-            "radial-gradient(42% 48% at 60% 46%, rgba(0,229,255,0.15), transparent 70%), radial-gradient(34% 36% at 42% 56%, rgba(0,255,198,0.10), transparent 72%), radial-gradient(50% 55% at 50% 50%, rgba(0,80,120,0.12), transparent 76%)",
+            "radial-gradient(42% 48% at 60% 46%, var(--particle-fallback-a), transparent 70%), radial-gradient(34% 36% at 42% 56%, var(--particle-fallback-b), transparent 72%), radial-gradient(50% 55% at 50% 50%, var(--particle-fallback-c), transparent 76%)",
         }}
       />
 
@@ -396,12 +492,14 @@ export function ParticleBackground({
           <ParticleScene
             count={quality.count}
             maxDpr={quality.maxDpr}
-            color={color}
-            secondaryColor={secondaryColor}
-            intensity={intensity}
+            color={primaryColor}
+            secondaryColor={secondaryParticleColor}
+            highlightColor={palette.highlight}
+            blending={palette.blending}
+            intensity={tunedIntensity}
             interactionStrength={interactionStrength}
             speed={speed}
-            opacity={opacity}
+            opacity={tunedOpacity}
             animated={animated}
             active={active}
             pointer={pointerRef}

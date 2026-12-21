@@ -23,7 +23,7 @@ export function ContactCta() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(72%_82%_at_50%_50%,rgba(3,4,5,0.3)_0%,rgba(3,4,5,0.76)_62%,rgba(3,4,5,0.95)_100%)]"
+        className="cta-scrim pointer-events-none absolute inset-0 z-[1]"
       />
 
       <div className="container-shell section-y relative z-10">
@@ -32,7 +32,7 @@ export function ContactCta() {
             <p className="eyebrow flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="h-px w-8 bg-electric/70"
+                className="h-px w-8 bg-accent"
               />
               Next step
             </p>
@@ -50,7 +50,7 @@ export function ContactCta() {
               },
               "using.",
             ]}
-            className="display-title mt-6 text-[clamp(2.5rem,6.4vw,5.5rem)] text-foreground [text-shadow:0_2px_30px_rgba(3,4,5,0.65)]"
+            className="display-title cta-title-shadow mt-6 text-[clamp(2.5rem,6.4vw,5.5rem)] text-foreground"
           />
 
           <Reveal delay={0.12} y={18}>

@@ -163,7 +163,7 @@ export default function ExperiencePage() {
                     {role.evaluation ||
                     role.verificationUrl ||
                     (role.documents && role.documents.length > 0) ? (
-                      <div className="mt-8 rounded-2xl border border-line bg-white/[0.018] p-6 sm:p-7">
+                      <div className="surface-card mt-8 rounded-2xl p-6 sm:p-7">
                         <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
                           <div>
                             <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-electric">
@@ -204,11 +204,11 @@ export default function ExperiencePage() {
 
                         {role.evaluation &&
                         role.evaluation.breakdown.length > 0 ? (
-                          <dl className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+                          <dl className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line-strong sm:grid-cols-2 lg:grid-cols-4">
                             {role.evaluation.breakdown.map((item) => (
                               <div
                                 key={item.label}
-                                className="bg-[#06090d] px-4 py-3.5"
+                                className="bg-surface px-4 py-3.5"
                               >
                                 <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
                                   {item.label}
@@ -271,7 +271,7 @@ export default function ExperiencePage() {
             <div className="lg:col-span-8">
               {education.map((item, index) => (
                 <Reveal key={item.id} delay={0.08 + index * 0.06} y={22}>
-                  <article className="rounded-2xl border border-line bg-white/[0.018] p-7 sm:p-9">
+                  <article className="surface-card rounded-2xl p-7 sm:p-9">
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex items-start gap-4">
                         <span

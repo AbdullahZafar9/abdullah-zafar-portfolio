@@ -2,16 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 
 import { ParticleBackground } from "@/components/animations/ParticleBackground";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
 import { Button } from "@/components/ui/button";
 import { hasConfiguredValue, siteConfig } from "@/data/site";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 export function Hero() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
   const cvUrl = siteConfig.cvUrl;
   const github = siteConfig.social.github;
   const linkedin = siteConfig.social.linkedin;
@@ -55,9 +56,9 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1]"
       >
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,4,5,0.78)_0%,rgba(3,4,5,0.28)_24%,rgba(3,4,5,0.12)_52%,rgba(3,4,5,0.88)_100%)] md:hidden" />
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(3,4,5,0.94)_0%,rgba(3,4,5,0.87)_36%,rgba(3,4,5,0.6)_54%,rgba(3,4,5,0.22)_72%,rgba(3,4,5,0.05)_90%,rgba(3,4,5,0)_100%)] md:block" />
-        <div className="absolute inset-0 bg-[radial-gradient(130%_100%_at_52%_44%,transparent_48%,rgba(3,4,5,0.44)_100%)]" />
+        <div className="hero-scrim-v absolute inset-0 md:hidden" />
+        <div className="hero-scrim-h absolute inset-0 hidden md:block" />
+        <div className="hero-vignette absolute inset-0" />
       </div>
 
       <div className="container-shell relative z-10 flex flex-1 items-center py-16 sm:py-20 lg:py-24">
@@ -66,7 +67,7 @@ export function Hero() {
             {...fadeUp(0.08)}
             className="flex items-center gap-4"
           >
-            <span className="relative inline-flex size-14 shrink-0 overflow-hidden rounded-full border border-white/20 bg-white shadow-[0_10px_30px_-10px_rgba(0,229,255,0.5)]">
+            <span className="relative inline-flex size-14 shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface shadow-[var(--avatar-shadow)]">
               <Image
                 src="/images/profile/abdullah-zafar.webp"
                 alt="Abdullah Zafar"
@@ -77,13 +78,13 @@ export function Hero() {
               />
             </span>
 
-            <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-foreground/85">
+            <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-foreground-secondary">
               <span
                 aria-hidden="true"
                 className="relative flex size-2 items-center justify-center"
               >
-                <span className="absolute size-2 rounded-full bg-electric/35" />
-                <span className="size-1.5 rounded-full bg-electric shadow-[0_0_12px_rgba(0,229,255,0.95)]" />
+                <span className="absolute size-2 rounded-full bg-accent/35" />
+                <span className="size-1.5 rounded-full bg-accent shadow-[0_0_12px_var(--accent-glow)]" />
               </span>
               Full-Stack Developer
               <span
@@ -99,7 +100,7 @@ export function Hero() {
           <h1
             id="hero-title"
             aria-label="Building digital experiences that make an impact."
-            className="display-title mt-7 text-[clamp(2.5rem,8.1vw,6.95rem)] text-foreground [text-shadow:0_2px_32px_rgba(3,4,5,0.55)]"
+            className="display-title hero-title-shadow mt-7 text-[clamp(2.5rem,8.1vw,6.95rem)] text-foreground"
           >
             <span aria-hidden="true" className="block">
               <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
@@ -125,7 +126,7 @@ export function Hero() {
 
           <motion.p
             {...fadeUp(0.58)}
-            className="mt-7 max-w-xl text-base leading-relaxed text-[#b3bbc6] sm:mt-8 sm:text-lg sm:leading-[1.7]"
+            className="mt-7 max-w-xl text-base leading-relaxed text-foreground-secondary sm:mt-8 sm:text-lg sm:leading-[1.7]"
           >
             Computer Science graduate building modern web applications,
             scalable platforms, and interactive digital experiences.
@@ -167,7 +168,7 @@ export function Hero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Abdullah Zafar on GitHub"
-                    className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong text-muted transition-colors hover:border-white/30 hover:text-foreground"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-glass text-muted transition-colors hover:border-accent/50 hover:bg-hover hover:text-foreground"
                   >
                     <GithubIcon className="size-4" />
                   </a>
@@ -178,7 +179,7 @@ export function Hero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Abdullah Zafar on LinkedIn"
-                    className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong text-muted transition-colors hover:border-white/30 hover:text-foreground"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-glass text-muted transition-colors hover:border-accent/50 hover:bg-hover hover:text-foreground"
                   >
                     <LinkedinIcon className="size-4" />
                   </a>
@@ -198,7 +199,7 @@ export function Hero() {
             href="#work"
             className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted transition-colors hover:text-foreground"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-full border border-line-strong transition-colors group-hover:border-white/30">
+            <span className="inline-flex size-8 items-center justify-center rounded-full border border-line-strong transition-colors group-hover:border-accent/50 group-hover:text-foreground">
               <ArrowDown
                 aria-hidden="true"
                 className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5"

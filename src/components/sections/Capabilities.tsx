@@ -23,21 +23,21 @@ export function Capabilities() {
           align="center"
         />
 
-        <div className="mt-14 grid sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {skillGroups.map((group, index) => (
             <Reveal
               key={group.id}
               delay={index * 0.07}
               y={20}
-              className="group relative border-t border-line py-9 transition-colors duration-500 hover:bg-white/[0.018] sm:px-6 xl:border-l xl:border-line xl:px-7 xl:first:border-l-0 xl:first:pl-0 xl:last:pr-0"
+              className="surface-card surface-card-hover group relative flex h-full flex-col rounded-2xl p-6 xl:p-7"
             >
               <div className="flex items-center gap-4">
-                <span className="font-mono text-[10px] tracking-[0.2em] text-electric">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-accent-text">
                   0{index + 1}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="h-px flex-1 bg-line transition-colors duration-500 group-hover:bg-electric/35"
+                  className="h-px flex-1 bg-line transition-colors duration-500 group-hover:bg-accent/45"
                 />
               </div>
 
@@ -52,12 +52,12 @@ export function Capabilities() {
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center justify-between gap-4 border-t border-line py-2.5 text-[13px] text-foreground/80"
+                    className="flex items-center justify-between gap-4 border-t border-line py-2.5 text-[13px] text-foreground-secondary"
                   >
                     <span>{item}</span>
                     <span
                       aria-hidden="true"
-                      className="size-1 shrink-0 rounded-full bg-electric/50"
+                      className="size-1 shrink-0 rounded-full bg-accent/70"
                     />
                   </li>
                 ))}

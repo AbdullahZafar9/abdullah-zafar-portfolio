@@ -17,6 +17,8 @@ interface ParticleSculptureProps {
   count: number;
   color: string;
   secondaryColor: string;
+  highlightColor: string;
+  blending: "additive" | "normal";
   intensity: number;
   interactionStrength: number;
   speed: number;
@@ -58,6 +60,7 @@ function hexToRgbVector(hex: string, fallback: RgbTuple) {
 function createUniforms(
   color: string,
   secondaryColor: string,
+  highlightColor: string,
   interactionStrength: number,
   intensity: number,
   opacity: number,
@@ -72,8 +75,9 @@ function createUniforms(
     uPointerActive: { value: 0 },
     uOpacity: { value: opacity },
     uPointer: { value: new THREE.Vector3(0, 0, 0) },
-    uColorA: { value: hexToRgbVector(color, [0, 0.898, 1]) },
-    uColorB: { value: hexToRgbVector(secondaryColor, [0, 1, 0.776]) },
+    uColorA: { value: hexToRgbVector(color, [0.26, 0.851, 0.961]) },
+    uColorB: { value: hexToRgbVector(secondaryColor, [0.322, 0.878, 0.694]) },
+    uHighlight: { value: hexToRgbVector(highlightColor, [0.498, 0.659, 1]) },
   };
 }
 
@@ -130,6 +134,8 @@ function ParticleSculpture({
   count,
   color,
   secondaryColor,
+  highlightColor,
+  blending,
   intensity,
   interactionStrength,
   speed,
@@ -149,6 +155,7 @@ function ParticleSculpture({
       createUniforms(
         color,
         secondaryColor,
+        highlightColor,
         interactionStrength,
         intensity,
         opacity,
@@ -179,9 +186,14 @@ function ParticleSculpture({
   }, [camera, layout.cameraZ]);
 
   useEffect(() => {
-    uniforms.uColorA.value.copy(hexToRgbVector(color, [0, 0.898, 1]));
-    uniforms.uColorB.value.copy(hexToRgbVector(secondaryColor, [0, 1, 0.776]));
-  }, [color, secondaryColor, uniforms]);
+    uniforms.uColorA.value.copy(hexToRgbVector(color, [0.26, 0.851, 0.961]));
+    uniforms.uColorB.value.copy(
+      hexToRgbVector(secondaryColor, [0.322, 0.878, 0.694]),
+    );
+    uniforms.uHighlight.value.copy(
+      hexToRgbVector(highlightColor, [0.498, 0.659, 1]),
+    );
+  }, [color, secondaryColor, highlightColor, uniforms]);
 
   useEffect(() => {
     return () => {
@@ -267,6 +279,7 @@ function ParticleSculpture({
       <group ref={groupRef}>
         <points geometry={geometry} frustumCulled={false}>
           <shaderMaterial
+            key={blending}
             ref={materialRef}
             vertexShader={PARTICLE_VERTEX_SHADER}
             fragmentShader={PARTICLE_FRAGMENT_SHADER}
@@ -274,7 +287,11 @@ function ParticleSculpture({
             transparent
             depthTest={false}
             depthWrite={false}
-            blending={THREE.AdditiveBlending}
+            blending={
+              blending === "normal"
+                ? THREE.NormalBlending
+                : THREE.AdditiveBlending
+            }
           />
         </points>
       </group>

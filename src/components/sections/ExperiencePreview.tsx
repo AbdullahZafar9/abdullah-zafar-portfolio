@@ -15,7 +15,7 @@ export function ExperiencePreview() {
   if (!role) return null;
 
   return (
-    <section className="relative border-t border-line bg-[#040609]/60">
+    <section className="surface-band relative border-t border-line">
       <div className="container-shell section-y">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <SectionHeading
@@ -49,8 +49,8 @@ export function ExperiencePreview() {
         </div>
 
         <Reveal delay={0.1} y={24} className="mt-12 sm:mt-16">
-          <article className="border-y border-line">
-            <div className="grid gap-8 py-10 lg:grid-cols-12 lg:gap-10 lg:py-12">
+          <article className="glass-panel rounded-2xl">
+            <div className="grid gap-8 p-7 sm:p-9 lg:grid-cols-12 lg:gap-10 lg:p-12">
               <div className="lg:col-span-4">
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-electric">
                   {role.period.label}
@@ -66,7 +66,7 @@ export function ExperiencePreview() {
               </div>
 
               <div className="lg:col-span-8">
-                <p className="max-w-2xl text-lg leading-relaxed tracking-[-0.015em] text-foreground/90 sm:text-xl">
+                <p className="max-w-2xl text-lg leading-relaxed tracking-[-0.015em] text-foreground sm:text-xl">
                   {role.summary}
                 </p>
 
@@ -92,7 +92,7 @@ export function ExperiencePreview() {
                   {role.technologies.map((technology) => (
                     <li
                       key={technology}
-                      className="font-mono text-[10px] uppercase tracking-[0.16em] text-foreground/65"
+                      className="font-mono text-[10px] uppercase tracking-[0.16em] text-foreground-secondary"
                     >
                       {technology}
                     </li>

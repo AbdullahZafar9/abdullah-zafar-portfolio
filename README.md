@@ -1,6 +1,6 @@
 # Abdullah Zafar — Portfolio
 
-A production-ready portfolio for **Abdullah Zafar**, Full-Stack Developer and Computer Science graduate. Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Motion, GSAP ScrollTrigger, and a real-time Three.js particle sculpture.
+A production-ready portfolio for **Abdullah Zafar**, Full-Stack Developer and Computer Science graduate. Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Motion, GSAP ScrollTrigger, next-themes, and a real-time theme-aware Three.js particle sculpture.
 
 The site is intentionally **content-honest**: every project claim, role, technology, and credential comes from supplied, verifiable information. Optional sections render only when populated, and missing links or assets are omitted rather than invented.
 
@@ -13,6 +13,7 @@ The site is intentionally **content-honest**: every project claim, role, technol
 | Framework | Next.js 16.5 (App Router, Cache Components, Partial Prefetching, Turbopack) |
 | UI | React 19, TypeScript 6, Tailwind CSS v4, shadcn-style primitives |
 | Motion | Motion 15, GSAP 3 + ScrollTrigger, Lenis smooth scrolling |
+| Theming | `next-themes` with CSS custom properties (light + dark) |
 | 3D | Three.js 0.187, React Three Fiber, custom GLSL point-sprite shaders |
 | Icons | Lucide + custom brand SVGs |
 | Email | Resend via a validated Route Handler |
@@ -151,12 +152,28 @@ Never add metrics, testimonials, credentials, or capabilities that cannot be ver
 - Lenis is configured with `respectReducedMotion`, anchor handling, and inertia stop on navigation.
 - Featured projects pin and scroll horizontally on large screens via GSAP + ScrollTrigger inside `gsap.matchMedia()`. Mobile and reduced-motion users get a stacked layout. Keyboard focus moves the horizontal track so off-screen panels remain reachable.
 
+### Ambient background
+
+- `GlobalAmbientBackground` renders one fixed, CSS-only stage behind every route: layered aurora gradients, five blurred light blobs on independent drift loops, a gradient curtain, a masked mesh grid, and an SVG-noise grain. No images, videos, or GIFs are used.
+- The stage is `pointer-events: none` and `aria-hidden`, so it never blocks clicks, scrolling, or text selection.
+- Quality tiers (`high` / `balanced` / `low`) are chosen from viewport width, pointer type, CPU cores, and device memory; smaller and low-power devices drop the heaviest layers. Animation pauses when the tab is hidden and freezes under `prefers-reduced-motion`.
+- All colours come from theme tokens, so the same stage shifts from soft lavender / pale cyan / sky blue / mint in light mode to deep blue / indigo / violet / teal in dark mode.
+
 ### Particle background
 
-- `ParticleBackground` handles capability detection, a WebGL probe, quality tiers, pointer tracking, visibility pausing, context-loss recovery, and a CSS fallback.
+- `ParticleBackground` handles capability detection, a WebGL probe, quality tiers, pointer tracking, visibility pausing, context-loss recovery, and a CSS gradient fallback.
 - `ParticleScene` renders a single `THREE.Points` draw call; all motion happens in custom GLSL vertex/fragment shaders.
 - Geometry is a three-ribbon flowing sculpture with strand, vapour, and dust layers.
+- The palette is theme-aware: it reads `--particle-primary` / `--particle-secondary` / `--particle-highlight` and reacts to theme changes by updating shader uniforms and blending (additive in dark mode, normalised in light mode) without rebuilding geometry.
 - Reduced-motion users and low-power/mobile devices receive a reduced or static variant.
+
+### Theming
+
+- Light and dark palettes live as semantic CSS custom properties in `src/app/globals.css` (`:root` for light, `.dark` for dark) and are mapped into Tailwind via `@theme inline`.
+- `ThemeProvider` (`src/components/theme/ThemeProvider.tsx`) wraps `next-themes` with `defaultTheme="system"`, `enableSystem`, `storageKey="portfolio-theme"`, and keeps every `meta[name="theme-color"]` in sync with the active background.
+- `ThemeToggle` sits in the navbar beside **Let’s talk** on desktop and in the mobile header/menu. It shows a sun in dark mode and a moon in light mode, animates the swap (skipped under reduced motion), exposes an `aria-label` plus a hover/focus tooltip, and keeps a fixed hit area so the navbar never shifts.
+- An inline-blocking script from `next-themes` applies the stored class before paint, so there is no theme flash or hydration mismatch on first load.
+- Cover artwork and project screenshots remain dark media in both themes; overlays use `--on-media-*` tokens so labels stay legible.
 
 ### Accessibility
 
@@ -175,11 +192,12 @@ src/
     api/contact/       Resend delivery + token endpoints
     projects/[slug]/   Case-study page
   components/
-    animations/        Reveal, TextReveal, PageTransition, SmoothScroll, particles
+    animations/        Reveal, TextReveal, PageTransition, SmoothScroll, GlobalAmbientBackground, particles
     contact/           Contact form
     layout/            Navbar, Footer, PageHeader
     projects/          ProjectCover, ProjectRow
     sections/          Homepage sections
+    theme/             ThemeProvider, ThemeToggle
     ui/                Button, Badge, Input, Textarea
   data/                Typed content
   lib/                 Metadata, validation, tokens, Lenis store, utils

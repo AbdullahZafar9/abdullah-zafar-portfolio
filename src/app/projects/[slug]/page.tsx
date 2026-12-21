@@ -91,17 +91,13 @@ function ProjectPageFallback() {
       <span className="sr-only">Loading project…</span>
       <div
         aria-hidden="true"
-        className="atmosphere pointer-events-none absolute inset-0 opacity-60"
-      />
-      <div
-        aria-hidden="true"
         className="container-shell relative pb-16 pt-28 sm:pt-36 lg:pt-40"
       >
-        <div className="h-2.5 w-28 animate-pulse rounded-full bg-white/[0.08] motion-reduce:animate-none" />
-        <div className="mt-12 h-2.5 w-44 animate-pulse rounded-full bg-electric/20 motion-reduce:animate-none" />
-        <div className="mt-7 h-16 w-[72%] max-w-2xl animate-pulse rounded-2xl bg-white/[0.06] motion-reduce:animate-none sm:h-24" />
-        <div className="mt-7 h-3.5 w-full max-w-md animate-pulse rounded-full bg-white/[0.05] motion-reduce:animate-none" />
-        <div className="mt-12 aspect-[16/10] w-full animate-pulse rounded-[1.6rem] border border-line bg-white/[0.025] motion-reduce:animate-none sm:mt-16" />
+        <div className="h-2.5 w-28 animate-pulse rounded-full bg-line-strong motion-reduce:animate-none" />
+        <div className="mt-12 h-2.5 w-44 animate-pulse rounded-full bg-accent/20 motion-reduce:animate-none" />
+        <div className="mt-7 h-16 w-[72%] max-w-2xl animate-pulse rounded-2xl bg-line-strong motion-reduce:animate-none sm:h-24" />
+        <div className="mt-7 h-3.5 w-full max-w-md animate-pulse rounded-full bg-line motion-reduce:animate-none" />
+        <div className="mt-12 aspect-[16/10] w-full animate-pulse rounded-[1.6rem] border border-line bg-tint motion-reduce:animate-none sm:mt-16" />
       </div>
     </div>
   );
@@ -144,15 +140,6 @@ async function ProjectDetail({ params }: ProjectPageProps) {
     <>
       <article>
         <header className="relative isolate overflow-hidden border-b border-line pt-28 sm:pt-36 lg:pt-40">
-          <div
-            aria-hidden="true"
-            className="atmosphere pointer-events-none absolute inset-0"
-          />
-          <div
-            aria-hidden="true"
-            className="surface-grid pointer-events-none absolute inset-0 opacity-60"
-          />
-
           <div className="container-shell relative pb-12 sm:pb-16 lg:pb-20">
             <Reveal y={12}>
               <Link
@@ -197,7 +184,7 @@ async function ProjectDetail({ params }: ProjectPageProps) {
 
             {project.focus ? (
               <Reveal delay={0.16} y={14}>
-                <p className="mt-8 inline-flex border-l border-electric/60 pl-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-electric/85">
+                <p className="mt-8 inline-flex border-l border-accent/60 pl-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-accent-text">
                   Focus · {project.focus}
                 </p>
               </Reveal>
@@ -211,7 +198,7 @@ async function ProjectDetail({ params }: ProjectPageProps) {
                 coverTheme={project.coverTheme}
                 coverImage={project.coverImage}
                 coverAlt={project.coverAlt}
-                className="mx-auto max-w-6xl shadow-[0_50px_120px_-60px_rgba(0,0,0,0.95)]"
+                className="mx-auto max-w-6xl shadow-[var(--shadow-cover)]"
                 priority
               />
             </Reveal>
@@ -358,11 +345,11 @@ async function ProjectDetail({ params }: ProjectPageProps) {
                   </h2>
                 </Reveal>
 
-                <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+                <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line-strong sm:grid-cols-2">
                   {project.highlights.map((highlight, highlightIndex) => (
                     <li
                       key={highlight.title}
-                      className="bg-[#06090d] p-6 sm:p-7"
+                      className="bg-surface p-6 sm:p-7"
                     >
                       <Reveal delay={0.04 * (highlightIndex % 4)} y={14}>
                         <div className="flex items-center justify-between gap-4">
@@ -563,9 +550,9 @@ async function ProjectDetail({ params }: ProjectPageProps) {
 
               {results.length > 0 ? (
                 <SectionBlock eyebrow="Outcomes" title="Measured results.">
-                  <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+                  <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line-strong sm:grid-cols-3">
                     {results.map((item) => (
-                      <div key={item.label} className="bg-[#06090d] p-6">
+                      <div key={item.label} className="bg-surface p-6">
                         <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
                           {item.label}
                         </dt>
@@ -649,7 +636,7 @@ async function ProjectDetail({ params }: ProjectPageProps) {
 
         <section
           aria-label="Next project"
-          className="relative border-t border-line bg-[#04070a]/70"
+          className="relative border-t border-line bg-background-secondary/60"
         >
           <Link
             href={`/projects/${nextProject.slug}`}
@@ -670,7 +657,7 @@ async function ProjectDetail({ params }: ProjectPageProps) {
                 </h2>
                 <span
                   aria-hidden="true"
-                  className="mb-2 hidden size-14 shrink-0 items-center justify-center rounded-full border border-line-strong text-foreground transition-[border-color,background-color,color,transform] duration-500 group-hover:border-electric group-hover:bg-electric group-hover:text-[#020607] sm:inline-flex"
+                  className="mb-2 hidden size-14 shrink-0 items-center justify-center rounded-full border border-line-strong bg-glass text-foreground transition-[border-color,background-color,color,transform] duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground sm:inline-flex"
                 >
                   <ArrowRight className="size-5 transition-transform duration-500 group-hover:translate-x-0.5" />
                 </span>

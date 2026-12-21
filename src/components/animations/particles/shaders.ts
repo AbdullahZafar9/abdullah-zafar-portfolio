@@ -16,6 +16,7 @@ uniform float uPointerActive;
 uniform vec3 uPointer;
 uniform vec3 uColorA;
 uniform vec3 uColorB;
+uniform vec3 uHighlight;
 
 attribute vec4 aRandom;
 attribute vec3 aMetrics; // x: size, y: brightness, z: colour mix
@@ -144,7 +145,7 @@ void main() {
   // Colour: shift from electric cyan through aqua to ice highlights.
   float mixAmount = clamp(aMetrics.z + n1 * 0.14 + field * 0.2, 0.0, 1.0);
   vColor = mix(uColorA, uColorB, mixAmount);
-  vColor += vec3(0.14, 0.2, 0.24) * pow(aRandom.w, 5.0);
+  vColor += uHighlight * (0.28 * pow(aRandom.w, 5.0));
 
   float shimmer = 0.8 + 0.2 * sin(t * (0.55 + aRandom.y * 0.8) + seed * 6.2831853);
   vAlpha = aMetrics.y * shimmer * (1.0 + field * 0.45) * uIntensity;
@@ -167,6 +168,7 @@ export const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
 precision highp float;
 
 uniform float uOpacity;
+uniform vec3 uHighlight;
 
 varying vec3 vColor;
 varying float vAlpha;
@@ -186,7 +188,7 @@ void main() {
   float core = pow(falloff, 9.0);
 
   // Bright core + soft halo: overlap along each filament builds a silky glow.
-  vec3 color = vColor * (1.0 + core * 1.15) + vec3(0.22, 0.28, 0.32) * core;
+  vec3 color = vColor * (1.0 + core * 1.15) + uHighlight * (core * 0.35);
   float alpha = clamp((halo * 1.02 + core * 0.72) * vAlpha * uOpacity * (0.86 + vKind * 0.3), 0.0, 1.0);
 
   gl_FragColor = vec4(color, alpha);

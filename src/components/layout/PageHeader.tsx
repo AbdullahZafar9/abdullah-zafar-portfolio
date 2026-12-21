@@ -30,15 +30,6 @@ export function PageHeader({
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="atmosphere pointer-events-none absolute inset-0"
-      />
-      <div
-        aria-hidden="true"
-        className="surface-grid pointer-events-none absolute inset-0 opacity-70"
-      />
-
       <div className="container-shell relative pb-16 sm:pb-20 lg:pb-24">
         <Reveal y={14}>
           <p
@@ -47,7 +38,7 @@ export function PageHeader({
               centered && "justify-center",
             )}
           >
-            <span className="h-px w-8 bg-electric/70" aria-hidden="true" />
+            <span className="h-px w-8 bg-accent" aria-hidden="true" />
             {eyebrow}
           </p>
         </Reveal>

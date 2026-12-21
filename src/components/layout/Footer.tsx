@@ -18,7 +18,7 @@ export async function Footer() {
   const cvUrl = siteConfig.cvUrl;
 
   return (
-    <footer className="relative z-10 border-t border-line bg-[#020304]">
+    <footer className="relative z-10 border-t border-line bg-background-secondary/70 backdrop-blur-xl">
       <div className="container-shell py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_0.7fr_0.9fr_1fr] lg:gap-10">
           <div className="max-w-sm">
@@ -30,7 +30,7 @@ export async function Footer() {
               <span className="font-serif text-[2rem] leading-none italic text-foreground">
                 Abdullah
               </span>
-              <span className="font-serif text-[2rem] leading-none italic text-electric">
+              <span className="font-serif text-[2rem] leading-none italic text-accent">
                 .
               </span>
             </Link>
@@ -50,7 +50,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Abdullah Zafar on GitHub"
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-foreground"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                   >
                     <GithubIcon className="size-4" />
                   </a>
@@ -61,7 +61,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Abdullah Zafar on LinkedIn"
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-foreground"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                   >
                     <LinkedinIcon className="size-4" />
                   </a>
@@ -70,7 +70,7 @@ export async function Footer() {
                   <a
                     href={`mailto:${email}`}
                     aria-label={`Email ${siteConfig.name}`}
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-foreground"
+                    className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                   >
                     <Mail className="size-4" aria-hidden="true" />
                   </a>

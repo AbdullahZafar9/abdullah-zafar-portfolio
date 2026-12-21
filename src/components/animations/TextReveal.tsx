@@ -1,12 +1,9 @@
 "use client";
 
 import { Fragment, type ElementType } from "react";
-import {
-  motion,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
+import { motion, type Variants } from "motion/react";
 
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export interface RevealWord {
@@ -52,7 +49,7 @@ export function TextReveal({
   trigger = "inView",
   once = true,
 }: TextRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
 
   const normalizedWords: RevealWord[] = words.map((word) =>
     typeof word === "string" ? { text: word } : word,

@@ -61,7 +61,7 @@ export function ProjectRow({ project, index, total }: ProjectRowProps) {
               coverImage={project.coverImage}
               coverAlt={project.coverAlt}
               index={`${number} / ${String(total).padStart(2, "0")}`}
-              className="shadow-[0_36px_90px_-50px_rgba(0,0,0,0.95)] transition-transform duration-700 ease-out group-hover:scale-[1.012]"
+              className="shadow-[var(--shadow-cover)] transition-transform duration-700 ease-out group-hover:scale-[1.012]"
             />
           </Link>
         </Reveal>
@@ -85,7 +85,7 @@ export function ProjectRow({ project, index, total }: ProjectRowProps) {
           </h2>
 
           {project.focus ? (
-            <p className="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.17em] text-electric/85">
+            <p className="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.17em] text-accent-text">
               {project.focus}
             </p>
           ) : null}
@@ -101,7 +101,7 @@ export function ProjectRow({ project, index, total }: ProjectRowProps) {
             {project.highlights.slice(0, 3).map((highlight) => (
               <li
                 key={highlight.title}
-                className="flex items-center gap-3 border-b border-line py-3 text-sm text-foreground/85"
+                className="flex items-center gap-3 border-b border-line py-3 text-sm text-foreground-secondary"
               >
                 <span
                   aria-hidden="true"
@@ -119,7 +119,7 @@ export function ProjectRow({ project, index, total }: ProjectRowProps) {
             {project.stack.map((item) => (
               <li
                 key={item}
-                className="font-mono text-[10px] uppercase tracking-[0.16em] text-foreground/55"
+                className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
               >
                 {item}
               </li>
@@ -166,7 +166,7 @@ export function ProjectRow({ project, index, total }: ProjectRowProps) {
         </Reveal>
       </div>
 
-      <p className="mt-8 flex items-center justify-end gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted/65 sm:mt-10">
+      <p className="mt-8 flex items-center justify-end gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted sm:mt-10">
         <span>{number}</span>
         <ArrowUpRight aria-hidden="true" className="size-3" />
         <span>Next {String(next).padStart(2, "0")}</span>

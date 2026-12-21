@@ -54,8 +54,8 @@ export default function CertificationsPage() {
                   <article
                     className={
                       isSingle
-                        ? "overflow-hidden rounded-2xl border border-line bg-white/[0.018]"
-                        : "flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white/[0.018]"
+                        ? "glass-panel overflow-hidden rounded-2xl"
+                        : "glass-panel flex h-full flex-col overflow-hidden rounded-2xl"
                     }
                   >
                     <div
@@ -69,8 +69,8 @@ export default function CertificationsPage() {
                         <div
                           className={
                             isSingle
-                              ? "relative aspect-[3/2] overflow-hidden border-b border-line bg-surface lg:col-span-7 lg:aspect-auto lg:min-h-[27rem] lg:border-b-0 lg:border-r"
-                              : "relative aspect-[3/2] shrink-0 overflow-hidden border-b border-line bg-surface"
+                              ? "relative aspect-[3/2] overflow-hidden border-b border-line bg-background-secondary lg:col-span-7 lg:aspect-auto lg:min-h-[27rem] lg:border-b-0 lg:border-r"
+                              : "relative aspect-[3/2] shrink-0 overflow-hidden border-b border-line bg-background-secondary"
                           }
                         >
                           <Image
@@ -186,10 +186,10 @@ export default function CertificationsPage() {
             </div>
           ) : (
             <Reveal y={22}>
-              <div className="relative overflow-hidden rounded-2xl border border-line bg-[#05080b] px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+              <div className="glass-panel relative overflow-hidden rounded-2xl px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-electric/[0.07] blur-[100px]"
+                  className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/10 blur-[100px]"
                 />
                 <div className="relative max-w-2xl">
                   <span

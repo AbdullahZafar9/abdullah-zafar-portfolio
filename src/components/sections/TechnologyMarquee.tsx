@@ -18,7 +18,7 @@ function MarqueeList({ clone = false }: { clone?: boolean }) {
           <span className="whitespace-nowrap">{technology}</span>
           <span
             aria-hidden="true"
-            className="size-1 shrink-0 rounded-full bg-electric/75 shadow-[0_0_10px_rgba(0,229,255,0.7)]"
+            className="size-1 shrink-0 rounded-full bg-accent shadow-[0_0_10px_var(--accent-glow)]"
           />
         </li>
       ))}
@@ -30,7 +30,7 @@ export function TechnologyMarquee() {
   return (
     <section
       aria-label="Technologies used across projects"
-      className="relative z-10 border-y border-line bg-[#04070a]/90 py-6 sm:py-7"
+      className="relative z-10 border-y border-line bg-background-secondary/60 py-6 backdrop-blur-md sm:py-7"
     >
       <div className="marquee mask-fade-x overflow-hidden">
         <div className="marquee-track">

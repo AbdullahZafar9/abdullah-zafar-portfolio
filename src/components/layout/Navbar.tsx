@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
 
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { hasConfiguredValue, siteConfig } from "@/data/site";
 import { startSmoothScroll, stopSmoothScroll } from "@/lib/lenis-store";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 function isActivePath(pathname: string, href: string) {
@@ -19,7 +21,7 @@ function isActivePath(pathname: string, href: string) {
 
 export function Navbar() {
   const pathname = usePathname();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -114,11 +116,11 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500",
         solid
-          ? "border-line bg-background/75 backdrop-blur-xl"
+          ? "border-line bg-background/72 backdrop-blur-xl"
           : "border-transparent bg-transparent",
       )}
     >
-      <div className="container-shell flex h-20 items-center justify-between gap-6">
+      <div className="container-shell flex h-20 items-center justify-between gap-4 sm:gap-6">
         <Link
           href="/"
           aria-label="Abdullah Zafar — Home"
@@ -127,7 +129,7 @@ export function Navbar() {
           <span className="font-serif text-[1.7rem] leading-none italic tracking-[-0.01em] text-foreground">
             Abdullah
           </span>
-          <span className="font-serif text-[1.7rem] leading-none italic text-electric transition-colors duration-300 group-hover:text-aqua">
+          <span className="font-serif text-[1.7rem] leading-none italic text-accent transition-colors duration-300 group-hover:text-blue">
             .
           </span>
         </Link>
@@ -155,7 +157,7 @@ export function Navbar() {
                 {active ? (
                   <motion.span
                     layoutId="nav-active-indicator"
-                    className="absolute inset-x-4 -bottom-[9px] h-px bg-gradient-to-r from-electric to-aqua"
+                    className="absolute inset-x-4 -bottom-[9px] h-px bg-gradient-to-r from-accent via-blue to-violet"
                     transition={{ type: "spring", stiffness: 360, damping: 32 }}
                   />
                 ) : null}
@@ -164,7 +166,8 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <ThemeToggle />
           <Button asChild size="sm" variant="outline" className="h-10 px-5">
             <Link href="/contact">
               Let&apos;s talk
@@ -173,17 +176,25 @@ export function Navbar() {
           </Button>
         </div>
 
-        <button
-          ref={triggerRef}
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen(true)}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-white/[0.03] text-foreground transition-colors hover:bg-white/[0.07] lg:hidden"
+        <div
+          className={cn(
+            "items-center gap-2 lg:hidden",
+            menuOpen ? "hidden" : "flex",
+          )}
         >
-          <Menu className="size-5" aria-hidden="true" />
-        </button>
+          <ThemeToggle className="size-11" />
+          <button
+            ref={triggerRef}
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen(true)}
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-glass text-foreground transition-colors hover:border-accent/50 hover:bg-glass-strong"
+          >
+            <Menu className="size-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -198,11 +209,11 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
-            className="fixed inset-0 z-[60] flex h-dvh flex-col overflow-hidden bg-[#030405]/97 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-[60] flex h-dvh flex-col overflow-hidden bg-background lg:hidden"
           >
             <div
               aria-hidden="true"
-              className="atmosphere pointer-events-none absolute inset-0 opacity-70"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_50%_at_80%_0%,var(--ambient-1),transparent_72%),radial-gradient(60%_45%_at_10%_100%,var(--ambient-2),transparent_72%)] opacity-70"
             />
 
             <div className="container-shell relative flex h-20 shrink-0 items-center justify-between border-b border-line">
@@ -215,20 +226,23 @@ export function Navbar() {
                 <span className="font-serif text-[1.7rem] leading-none italic text-foreground">
                   Abdullah
                 </span>
-                <span className="font-serif text-[1.7rem] leading-none italic text-electric">
+                <span className="font-serif text-[1.7rem] leading-none italic text-accent">
                   .
                 </span>
               </Link>
 
-              <button
-                ref={closeButtonRef}
-                type="button"
-                aria-label="Close navigation menu"
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-white/[0.03] text-foreground transition-colors hover:bg-white/[0.07]"
-              >
-                <X className="size-5" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-2">
+                <ThemeToggle className="size-11" />
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  aria-label="Close navigation menu"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-line-strong bg-glass text-foreground transition-colors hover:border-accent/50 hover:bg-glass-strong"
+                >
+                  <X className="size-5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             <nav
@@ -272,7 +286,7 @@ export function Navbar() {
                       </span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="size-5 shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-electric"
+                        className="size-5 shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent-text"
                       />
                     </Link>
                   </motion.div>
@@ -291,7 +305,7 @@ export function Navbar() {
                 <Link
                   href={siteConfig.secondaryNavigation[0].href}
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-electric"
+                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-accent-text"
                 >
                   {siteConfig.secondaryNavigation[0].label}
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -320,7 +334,7 @@ export function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="GitHub"
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-foreground"
+                      className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                     >
                       <GithubIcon className="size-4" />
                     </a>
@@ -331,7 +345,7 @@ export function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-foreground"
+                      className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                     >
                       <LinkedinIcon className="size-4" />
                     </a>
@@ -340,7 +354,7 @@ export function Navbar() {
                     <a
                       href={`mailto:${email}`}
                       aria-label="Email"
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-foreground"
+                      className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                     >
                       <Mail className="size-4" aria-hidden="true" />
                     </a>

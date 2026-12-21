@@ -9,11 +9,6 @@ import { profileHighlights } from "@/data/profile";
 export function AboutPreview() {
   return (
     <section className="relative overflow-hidden border-t border-line">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-48 top-1/4 size-[34rem] rounded-full bg-electric/[0.055] blur-[130px]"
-      />
-
       <div className="container-shell section-y relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -74,7 +69,7 @@ export function AboutPreview() {
                   y={18}
                   className="flex h-full flex-col gap-2 border-t border-line py-6 first:border-t-0 sm:border-l sm:border-t-0 sm:px-5 sm:first:border-l-0 sm:first:pl-0"
                 >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-electric/80">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-text">
                     {item.label}
                   </span>
                   <span className="text-[15px] font-semibold leading-snug tracking-[-0.015em] text-foreground">

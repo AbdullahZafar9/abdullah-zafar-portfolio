@@ -6,18 +6,9 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <section className="relative isolate flex min-h-[82svh] items-center overflow-hidden border-b border-line">
-      <div
-        aria-hidden="true"
-        className="atmosphere pointer-events-none absolute inset-0"
-      />
-      <div
-        aria-hidden="true"
-        className="surface-grid pointer-events-none absolute inset-0 opacity-70"
-      />
-
       <div className="container-shell relative py-24 sm:py-28">
         <p className="eyebrow flex items-center gap-3">
-          <span aria-hidden="true" className="h-px w-8 bg-electric/70" />
+          <span aria-hidden="true" className="h-px w-8 bg-accent" />
           Error 404
         </p>
 
