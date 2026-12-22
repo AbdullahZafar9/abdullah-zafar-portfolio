@@ -168,14 +168,14 @@ export default function AboutPage() {
             <div className="space-y-6 lg:col-span-5">
               <Reveal delay={0.06} y={22}>
                 <figure className="glass-panel overflow-hidden rounded-2xl">
-                  <div className="relative aspect-[5/4] overflow-hidden bg-background-secondary">
+                  <div className="relative aspect-square overflow-hidden bg-background-secondary">
                     <Image
                       src="/images/profile/abdullah-zafar.webp"
                       alt="Portrait of Abdullah Zafar"
                       width={1000}
                       height={1000}
                       sizes="(min-width: 1024px) 34vw, 100vw"
-                      className="size-full object-cover object-[50%_28%]"
+                      className="size-full object-cover object-center"
                     />
                   </div>
                   <figcaption className="flex items-center justify-between gap-4 border-t border-line px-5 py-4">

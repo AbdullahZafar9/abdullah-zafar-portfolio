@@ -15,7 +15,10 @@ export function ExperiencePreview() {
   if (!role) return null;
 
   return (
-    <section className="surface-band relative border-t border-line">
+    <section
+      data-nav-section="/experience"
+      className="surface-band relative border-t border-line"
+    >
       <div className="container-shell section-y">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <SectionHeading

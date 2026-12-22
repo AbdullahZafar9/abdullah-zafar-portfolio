@@ -8,8 +8,8 @@ import {
 } from "next-themes";
 
 const THEME_COLORS = {
-  dark: "#080D18",
-  light: "#F6F7FB",
+  dark: "#060713",
+  light: "#F5F2FA",
 } as const;
 
 /**

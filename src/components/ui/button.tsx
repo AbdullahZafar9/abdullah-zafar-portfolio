@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default:
           "bg-accent text-accent-foreground shadow-[var(--shadow-accent)] hover:bg-accent-hover hover:shadow-[var(--shadow-accent-hover)] active:translate-y-px",
         outline:
-          "border border-line-strong bg-glass text-foreground backdrop-blur-md hover:border-accent/50 hover:bg-glass-strong active:translate-y-px",
+          "border border-line-strong bg-glass text-foreground backdrop-blur-md hover:border-accent/55 hover:bg-glass-strong hover:text-accent-text active:translate-y-px",
         ghost:
           "text-foreground-secondary hover:bg-hover hover:text-foreground",
         link: "h-auto rounded-none p-0 text-accent-text underline-offset-4 hover:text-accent-hover hover:underline",

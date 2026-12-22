@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ProjectRow } from "@/components/projects/ProjectRow";
+import { ProjectCarousel } from "@/components/projects/ProjectCarousel";
 import { ContactCta } from "@/components/sections/ContactCta";
-import { projects } from "@/data/projects";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
@@ -28,7 +27,7 @@ export default function ProjectsPage() {
           "the",
           "stack.",
         ]}
-        description="From a multi-tenant SaaS marketplace and a media-rich editorial platform to a cafe ordering experience and an ML-powered mobile app. Each project below is described using verified details only."
+        description="From a multi-tenant SaaS marketplace and a media-rich editorial platform to a cafe ordering experience and an ML-powered mobile app. Open any landing card to read its case study, described using verified details only."
       >
         <div className="mt-9 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
           <span>01 — SingleCart</span>
@@ -38,18 +37,9 @@ export default function ProjectsPage() {
         </div>
       </PageHeader>
 
-      <section aria-label="Project list" className="relative">
-        <div className="container-shell py-20 sm:py-24 lg:py-28">
-          <div className="flex flex-col gap-24 sm:gap-28 lg:gap-36">
-            {projects.map((project, index) => (
-              <ProjectRow
-                key={project.slug}
-                project={project}
-                index={index}
-                total={projects.length}
-              />
-            ))}
-          </div>
+      <section aria-label="Project showcase" className="relative">
+        <div className="pb-16 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-20">
+          <ProjectCarousel />
         </div>
       </section>
 

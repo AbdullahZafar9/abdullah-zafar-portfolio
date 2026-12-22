@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Illustrated Skin Vision landing screen">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06131a"/>
+      <stop offset="55%" stop-color="#041019"/>
+      <stop offset="100%" stop-color="#030708"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="78%" cy="26%" r="58%">
+      <stop offset="0%" stop-color="#52E0B1" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#42D9F5" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#030708" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="8%" cy="88%" r="62%">
+      <stop offset="0%" stop-color="#42D9F5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#030708" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phoneBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d2028"/>
+      <stop offset="100%" stop-color="#050b0f"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#0b2b2d"/>
+      <stop offset="52%" stop-color="#071c26"/>
+      <stop offset="100%" stop-color="#05121b"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#52E0B1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#42D9F5" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#52E0B1" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#52E0B1" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#42D9F5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="headline" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#F5F7FA"/>
+      <stop offset="55%" stop-color="#D9FFF4"/>
+      <stop offset="100%" stop-color="#52E0B1"/>
+    </linearGradient>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M 54 0 L 0 0 0 54" fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="1"/>
+    </pattern>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.3" fill="#52E0B1" fill-opacity="0.32"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="34" stdDeviation="28" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="1034" y="114" width="368" height="772" rx="46"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)" opacity="0.85"/>
+  <rect width="1600" height="1000" fill="url(#glowA)"/>
+  <rect width="1600" height="1000" fill="url(#glowB)"/>
+
+  <!-- orbit rings -->
+  <g fill="none" stroke="#52E0B1">
+    <circle cx="1224" cy="500" r="388" stroke-opacity="0.14" stroke-dasharray="3 12"/>
+    <circle cx="1224" cy="500" r="312" stroke-opacity="0.12"/>
+    <circle cx="1224" cy="500" r="238" stroke-opacity="0.2" stroke-dasharray="2 9"/>
+  </g>
+  <path d="M929 321 C 1040 260, 1214 238, 1372 282" fill="none" stroke="url(#accentLine)" stroke-width="2"/>
+
+  <!-- left editorial copy -->
+  <g>
+    <rect x="108" y="146" width="372" height="48" rx="24" fill="#52E0B1" fill-opacity="0.08" stroke="#52E0B1" stroke-opacity="0.36"/>
+    <circle cx="138" cy="170" r="5" fill="#52E0B1"/>
+    <text x="158" y="177" fill="#9CF2D7" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="3.2">FINAL YEAR PROJECT</text>
+
+    <text x="104" y="370" fill="url(#headline)" font-family="Georgia, 'Times New Roman', serif" font-size="178" font-style="italic" letter-spacing="-3">Skin</text>
+    <text x="104" y="542" fill="#F5F7FA" font-family="Arial, Helvetica, sans-serif" font-size="164" font-weight="800" letter-spacing="-5">Vision.</text>
+
+    <text x="110" y="620" fill="#D3DCE3" font-family="Arial, Helvetica, sans-serif" font-size="34" letter-spacing="0.2">AI-powered skin analysis, built for mobile.</text>
+
+    <rect x="110" y="674" width="128" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <text x="174" y="704" text-anchor="middle" fill="#E8F4F2" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">Flutter</text>
+    <rect x="252" y="674" width="182" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <text x="343" y="704" text-anchor="middle" fill="#E8F4F2" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">Applied ML</text>
+    <rect x="448" y="674" width="156" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <text x="526" y="704" text-anchor="middle" fill="#E8F4F2" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">Firebase</text>
+
+    <rect x="110" y="788" width="300" height="62" rx="31" fill="#52E0B1"/>
+    <text x="148" y="827" fill="#04140F" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" letter-spacing="0.2">Start analysis</text>
+    <path d="M352 819h28m-10-10 10 10-10 10" fill="none" stroke="#04140F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="434" y="788" width="214" height="62" rx="31" fill="transparent" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <text x="541" y="827" text-anchor="middle" fill="#D3DCE3" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Find doctors</text>
+  </g>
+
+  <!-- floating decorative tiles -->
+  <g filter="url(#shadow)">
+    <rect x="816" y="694" width="176" height="104" rx="22" fill="#081a21" fill-opacity="0.92" stroke="#52E0B1" stroke-opacity="0.3"/>
+    <rect x="838" y="718" width="54" height="54" rx="16" fill="#52E0B1" fill-opacity="0.14" stroke="#52E0B1" stroke-opacity="0.45"/>
+    <path d="M852 745l8 8 16-19" fill="none" stroke="#52E0B1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="908" y="726" width="58" height="8" rx="4" fill="#F5F7FA" fill-opacity="0.55"/>
+    <rect x="908" y="746" width="38" height="6" rx="3" fill="#F5F7FA" fill-opacity="0.22"/>
+
+    <rect x="816" y="260" width="184" height="112" rx="22" fill="#081a21" fill-opacity="0.92" stroke="#42D9F5" stroke-opacity="0.28"/>
+    <circle cx="860" cy="316" r="24" fill="#42D9F5" fill-opacity="0.12" stroke="#42D9F5" stroke-opacity="0.5"/>
+    <circle cx="860" cy="316" r="9" fill="#42D9F5" fill-opacity="0.7"/>
+    <rect x="898" y="292" width="76" height="8" rx="4" fill="#F5F7FA" fill-opacity="0.55"/>
+    <rect x="898" y="312" width="52" height="6" rx="3" fill="#F5F7FA" fill-opacity="0.22"/>
+    <rect x="898" y="330" width="64" height="6" rx="3" fill="#F5F7FA" fill-opacity="0.16"/>
+  </g>
+
+  <!-- phone -->
+  <g transform="rotate(5 1218 500)" filter="url(#shadow)">
+    <rect x="1010" y="88" width="416" height="824" rx="60" fill="url(#phoneBody)" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+    <rect x="1022" y="100" width="392" height="800" rx="52" fill="#03080c" stroke="#52E0B1" stroke-opacity="0.2"/>
+    <rect x="1034" y="114" width="368" height="772" rx="46" fill="url(#screen)"/>
+
+    <g clip-path="url(#screenClip)">
+      <rect x="1034" y="114" width="368" height="772" fill="url(#dots)" opacity="0.22"/>
+      <circle cx="1430" cy="180" r="160" fill="#52E0B1" fill-opacity="0.09" filter="url(#soft)"/>
+
+      <!-- notch -->
+      <rect x="1156" y="128" width="124" height="28" rx="14" fill="#020507"/>
+
+      <!-- app bar -->
+      <rect x="1072" y="196" width="46" height="46" rx="14" fill="#52E0B1" fill-opacity="0.16" stroke="#52E0B1" stroke-opacity="0.42"/>
+      <path d="M1085 219c6-8 20-8 26 0M1089 226c4-5 14-5 18 0" fill="none" stroke="#52E0B1" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="1098" cy="232" r="2.6" fill="#52E0B1"/>
+      <text x="1132" y="216" fill="#F5F7FA" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800">Skin Vision</text>
+      <text x="1132" y="242" fill="#9FB4BC" font-family="Arial, Helvetica, sans-serif" font-size="16">Your skin health companion</text>
+      <circle cx="1350" cy="218" r="24" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <path d="M1342 218h16M1350 210v16" stroke="#F5F7FA" stroke-opacity="0.6" stroke-width="2.4" stroke-linecap="round"/>
+
+      <!-- hero scan card -->
+      <rect x="1064" y="286" width="308" height="336" rx="30" fill="url(#scan)" stroke="#52E0B1" stroke-opacity="0.35"/>
+      <circle cx="1218" cy="432" r="106" fill="none" stroke="#52E0B1" stroke-opacity="0.24" stroke-dasharray="3 9"/>
+      <circle cx="1218" cy="432" r="82" fill="#52E0B1" fill-opacity="0.07" stroke="#52E0B1" stroke-opacity="0.62" stroke-width="1.8"/>
+      <circle cx="1218" cy="432" r="58" fill="none" stroke="#42D9F5" stroke-opacity="0.45" stroke-dasharray="4 7"/>
+      <!-- face silhouette -->
+      <path d="M1218 376c26 0 42 20 42 48 0 12-4 22-10 30l-6 22c-2 8-12 12-26 12s-24-4-26-12l-6-22c-6-8-10-18-10-30 0-28 16-48 42-48Z" fill="#F5F7FA" fill-opacity="0.08" stroke="#F5F7FA" stroke-opacity="0.4" stroke-width="1.6"/>
+      <path d="M1198 426h12M1226 426h12M1218 438v20M1208 470c7 4 13 4 20 0" fill="none" stroke="#F5F7FA" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+      <!-- scan line -->
+      <path d="M1108 420h220" stroke="#52E0B1" stroke-width="2" stroke-opacity="0.85"/>
+      <circle cx="1108" cy="420" r="5" fill="#52E0B1"/>
+      <circle cx="1328" cy="420" r="5" fill="#42D9F5"/>
+      <rect x="1088" y="318" width="134" height="32" rx="16" fill="#04140F" fill-opacity="0.66" stroke="#52E0B1" stroke-opacity="0.3"/>
+      <text x="1104" y="340" fill="#9CF2D7" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4">SCAN PREVIEW</text>
+      <text x="1088" y="592" fill="#F5F7FA" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800">Check your skin</text>
+      <text x="1088" y="612" fill="#9FB4BC" font-family="Arial, Helvetica, sans-serif" font-size="15">Private, encrypted image upload</text>
+
+      <!-- primary action -->
+      <rect x="1072" y="654" width="292" height="62" rx="31" fill="#52E0B1"/>
+      <text x="1218" y="692" text-anchor="middle" fill="#04140F" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800">Start skin analysis</text>
+
+      <!-- secondary row -->
+      <rect x="1072" y="734" width="138" height="72" rx="20" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <circle cx="1100" cy="762" r="12" fill="#42D9F5" fill-opacity="0.16" stroke="#42D9F5" stroke-opacity="0.5"/>
+      <path d="M1095 762h10M1100 757v10" stroke="#42D9F5" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="1090" y="792" fill="#D3DCE3" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600">History</text>
+
+      <rect x="1226" y="734" width="138" height="72" rx="20" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <path d="M1250 764c4-10 18-10 24 0M1254 770c3-6 13-6 16 0" fill="none" stroke="#52E0B1" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="1262" cy="776" r="2.2" fill="#52E0B1"/>
+      <text x="1244" y="792" fill="#D3DCE3" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600">Doctors</text>
+
+      <!-- home indicator -->
+      <rect x="1164" y="850" width="108" height="6" rx="3" fill="#F5F7FA" fill-opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- corner brackets -->
+  <path d="M72 72h44M72 72v44M1528 72h-44M1528 72v44M72 928h44M72 928v-44M1528 928h-44M1528 928v-44" fill="none" stroke="#52E0B1" stroke-opacity="0.4" stroke-width="2"/>
+</svg>

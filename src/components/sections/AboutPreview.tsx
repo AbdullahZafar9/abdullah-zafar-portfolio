@@ -8,7 +8,10 @@ import { profileHighlights } from "@/data/profile";
 
 export function AboutPreview() {
   return (
-    <section className="relative overflow-hidden border-t border-line">
+    <section
+      data-nav-section="/about"
+      className="relative overflow-hidden border-t border-line"
+    >
       <div className="container-shell section-y relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

@@ -157,7 +157,7 @@ export async function Footer() {
 
           <div className="flex items-center gap-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              Next.js · Three.js · Motion
+              Next.js · WebGL · Motion
             </p>
             <a
               href="#top"

@@ -6,7 +6,8 @@ import {
   Manrope,
 } from "next/font/google";
 
-import { GlobalAmbientBackground } from "@/components/animations/GlobalAmbientBackground";
+import { GlobalAntigravity } from "@/components/background/GlobalAntigravity";
+import { GlowCursor } from "@/components/animations/GlowCursor";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
 import { Footer } from "@/components/layout/Footer";
@@ -99,8 +100,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
-    { media: "(prefers-color-scheme: dark)", color: "#080D18" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F2FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#060713" },
   ],
   colorScheme: "light dark",
 };
@@ -150,9 +151,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
       className={`${manrope.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
+      <body className="relative min-h-dvh bg-background font-sans text-foreground antialiased">
         <ThemeProvider>
-          <GlobalAmbientBackground />
+          <GlobalAntigravity />
+          <GlowCursor />
 
           <a
             href="#main-content"
