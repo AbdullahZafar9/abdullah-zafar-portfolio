@@ -25,13 +25,10 @@ export async function Footer() {
             <Link
               href="/"
               aria-label="Abdullah Zafar — Home"
-              className="inline-flex items-baseline"
+              className="inline-flex min-h-11 items-center"
             >
-              <span className="font-serif text-[2rem] leading-none italic text-foreground">
-                Abdullah
-              </span>
-              <span className="font-serif text-[2rem] leading-none italic text-accent">
-                .
+              <span className="whitespace-nowrap font-serif text-[2rem] leading-none italic text-foreground">
+                Abdullah Zafar
               </span>
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-muted">
@@ -50,7 +47,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Abdullah Zafar on GitHub"
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                   >
                     <GithubIcon className="size-4" />
                   </a>
@@ -61,7 +58,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Abdullah Zafar on LinkedIn"
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                   >
                     <LinkedinIcon className="size-4" />
                   </a>
@@ -70,7 +67,7 @@ export async function Footer() {
                   <a
                     href={`mailto:${email}`}
                     aria-label={`Email ${siteConfig.name}`}
-                    className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                   >
                     <Mail className="size-4" aria-hidden="true" />
                   </a>
@@ -81,12 +78,12 @@ export async function Footer() {
 
           <div>
             <h2 className="eyebrow">Navigate</h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-3 space-y-0.5 text-sm">
               {siteConfig.navigation.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-muted transition-colors hover:text-foreground"
+                    className="inline-flex min-h-10 items-center text-muted transition-colors hover:text-foreground"
                   >
                     {item.label}
                   </Link>
@@ -95,7 +92,7 @@ export async function Footer() {
               <li>
                 <Link
                   href="/certifications"
-                  className="text-muted transition-colors hover:text-foreground"
+                  className="inline-flex min-h-10 items-center text-muted transition-colors hover:text-foreground"
                 >
                   Certifications
                 </Link>
@@ -105,12 +102,12 @@ export async function Footer() {
 
           <div>
             <h2 className="eyebrow">Projects</h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-3 space-y-0.5 text-sm">
               {projects.map((project) => (
                 <li key={project.slug}>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="text-muted transition-colors hover:text-foreground"
+                    className="inline-flex min-h-10 items-center text-muted transition-colors hover:text-foreground"
                   >
                     {project.name}
                   </Link>
@@ -127,7 +124,7 @@ export async function Footer() {
             </p>
             <Link
               href="/contact"
-              className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-electric"
+              className="group mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-electric"
             >
               Contact Abdullah
               <ArrowUpRight
@@ -137,11 +134,11 @@ export async function Footer() {
             </Link>
 
             {hasConfiguredValue(cvUrl) ? (
-              <div className="mt-4">
+              <div className="mt-1">
                 <a
                   href={cvUrl}
                   download
-                  className="text-sm text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-foreground"
+                  className="inline-flex min-h-10 items-center text-sm text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-foreground"
                 >
                   Download CV
                 </a>
@@ -155,13 +152,13 @@ export async function Footer() {
             © {year} {siteConfig.name}. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
               Next.js · WebGL · Motion
             </p>
             <a
               href="#top"
-              className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-foreground"
+              className="group inline-flex min-h-10 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-foreground"
             >
               Back to top
               <ArrowUp

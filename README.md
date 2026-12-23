@@ -1,6 +1,6 @@
 # Abdullah Zafar — Portfolio
 
-A production-ready portfolio for **Abdullah Zafar**, Full-Stack Developer and Computer Science graduate. Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Motion, next-themes, React Bits CircularCarousel, and a site-wide interactive WebGL Antigravity particle field.
+A production-ready portfolio for **Abdullah Zafar**, Full-Stack Developer and Computer Science graduate. Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Motion, next-themes, React Bits CircularCarousel and HoloCard, and a site-wide interactive WebGL Antigravity particle field.
 
 The site is intentionally **content-honest**: every project claim, role, technology, and credential comes from supplied, verifiable information. Optional sections render only when populated, and missing links or assets are omitted rather than invented.
 
@@ -14,7 +14,7 @@ The site is intentionally **content-honest**: every project claim, role, technol
 | UI | React 19, TypeScript 6, Tailwind CSS v4, shadcn-style primitives |
 | Motion | Motion 15, Lenis smooth scrolling, React Bits CircularCarousel (CSS 3D project showcase) |
 | Theming | `next-themes` with CSS custom properties (light + dark) |
-| 3D | React Bits Antigravity — one WebGL2 canvas of instanced capsule particles |
+| 3D | React Bits Antigravity - one WebGL2 canvas of instanced capsule particles; React Bits HoloCard for the Hero "At a glance" card |
 | Icons | Lucide + custom brand SVGs |
 | Email | Resend via a validated Route Handler |
 
@@ -149,9 +149,16 @@ Never add metrics, testimonials, credentials, or capabilities that cannot be ver
 ### Motion
 
 - `Reveal` and `TextReveal` use Motion and respect `prefers-reduced-motion`.
-- Lenis is configured with `respectReducedMotion`, anchor handling, and inertia stop on navigation.
+- Lenis is configured with `respectReducedMotion`, anchor handling, and inertia stop on navigation. It is only created on fine-pointer desktop devices; touch devices keep native momentum scrolling, and resizing or switching input mode toggles it automatically.
 - Project cards use the supplied React Bits `CircularCarousel` in a cylinder layout. Each card shows only a project's landing screen; clicking or pressing Enter on the active card opens its case study, while dragging, horizontal wheel input, or arrow keys rotate the ring. Autoplay pauses on hover, and reduced-motion users get no intro, drift, or parallax.
 - The carousel uses a theme-aware edge fade (`--carousel-fade`) and a responsive card width so the ring fits mobile, tablet, and desktop viewports without horizontal overflow.
+
+### At a glance card
+
+- The Hero’s **At a glance** panel is a React Bits `HoloCard` (`src/components/ui/HoloCard.tsx`) rendered in `GlanceLanyard.tsx`. Only the plain rounded card is shown, centred in its panel. It tilts gently toward the pointer with a soft glare and flips between front and back on click, tap, Enter, or Space; the coloured foil pattern is disabled (`intensity={0}`) and it has no frame, border, or divider lines.
+- Card faces are painted in the browser by `src/lib/glance-card-art.ts` from the live theme tokens. The front is a full-bleed square profile photo with a dedicated caption area below it for the name and location; the back carries the same three verified `profileHighlights` (Education, Experience, Project range) on a plain surface. Both faces use the site background tokens, so they match the page in both themes.
+- A `MutationObserver` on the root theme class repaints the faces when the theme changes. The At a glance details always remain in an `sr-only` list, the card is announced as a labelled button with `aria-pressed`, and a plain static card is shown if WebGL is unavailable.
+- The card renders only while visible, tilted, or flipping, and pauses offscreen or when the tab is hidden. Under reduced motion the idle drift stops and the flip is instant.
 
 ### Antigravity field
 
@@ -184,6 +191,14 @@ Never add metrics, testimonials, credentials, or capabilities that cannot be ver
 - An inline-blocking script from `next-themes` applies the stored class before paint, so there is no theme flash or hydration mismatch on first load.
 - Cover artwork and project screenshots remain dark media in both themes; overlays use `--on-media-*` tokens so labels stay legible.
 
+### Responsive and performance
+
+- Every route is verified from 320px to 1920px for horizontal overflow, broken images, console errors, and undersized tap targets. The hero grid uses a `minmax(0, 1fr)` single-column track so the At a glance card and buttons never widen the layout on narrow phones; the card scales down to fit the available width.
+- Navigation, footer, and standalone action links use 40–44px minimum tap heights on touch screens, and the mobile menu locks scroll, traps focus, closes on Escape, and fits at 320px.
+- Form inputs and textareas render at 16px on phones to prevent iOS focus zoom, then 15px from the `sm` breakpoint up.
+- Lenis is desktop-only, the custom glow cursor is disabled on coarse pointers, `GlobalAntigravity` lowers particle count and pixel ratio on mobile/low-power devices, and the HoloCard canvas caps its pixel ratio at 1.5 on touch devices.
+- Above-the-fold images use eager loading (`loading="eager"`, plus `fetchPriority="high"` for the project cover) instead of the deprecated Next.js 16 `priority` prop; all other images stay lazy with responsive `sizes`.
+
 ### Accessibility
 
 - Skip link, semantic landmarks, labelled form fields, `aria-invalid` / `aria-describedby`, visible focus rings.
@@ -208,7 +223,7 @@ src/
     projects/          ProjectCover, ProjectCarousel
     sections/          Homepage sections
     theme/             ThemeProvider, ThemeToggle
-    ui/                Button, Badge, Input, Textarea, CircularCarousel
+    ui/                Button, Badge, Input, Textarea, CircularCarousel, GlanceLanyard, HoloCard
   data/                Typed content
   lib/                 Metadata, validation, tokens, Lenis store, utils
   types/               Content interfaces

@@ -148,6 +148,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       id="top"
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${manrope.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}
     >

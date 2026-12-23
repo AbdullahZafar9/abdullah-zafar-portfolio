@@ -6,8 +6,8 @@ import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
+import { GlanceLanyard } from "@/components/ui/GlanceLanyard";
 import { Button } from "@/components/ui/button";
-import { profileHighlights } from "@/data/profile";
 import { hasConfiguredValue, siteConfig } from "@/data/site";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
@@ -54,9 +54,9 @@ export function Hero() {
         <div className="hero-field-fade absolute inset-0 hidden md:block" />
       </div>
 
-      <div className="container-shell relative z-10 flex flex-1 items-center py-14 sm:py-16 lg:py-20">
-        <div className="grid w-full gap-12 lg:grid-cols-12 lg:items-center lg:gap-10 xl:gap-14">
-          <div className="lg:col-span-8">
+      <div className="container-shell relative z-10 flex flex-1 items-center py-14 sm:py-16 lg:py-16">
+        <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-10 xl:gap-14">
+          <div className="min-w-0 lg:col-span-7 xl:col-span-8">
             <motion.div {...fadeUp(0.08)} className="flex items-center gap-4">
               <span className="relative inline-flex size-14 shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface shadow-[var(--avatar-shadow)]">
                 <Image
@@ -64,7 +64,7 @@ export function Hero() {
                   alt="Abdullah Zafar"
                   width={112}
                   height={112}
-                  priority
+                  loading="eager"
                   className="size-full object-cover object-[50%_22%]"
                 />
               </span>
@@ -91,7 +91,7 @@ export function Hero() {
             <h1
               id="hero-title"
               aria-label="Building digital experiences that make an impact."
-              className="display-title hero-title-shadow mt-7 text-[clamp(2.45rem,6.4vw,5.75rem)] text-foreground"
+              className="display-title hero-title-shadow mt-7 text-[clamp(2.15rem,6.4vw,5.75rem)] text-foreground min-[350px]:text-[clamp(2.45rem,6.4vw,5.75rem)]"
             >
               <span aria-hidden="true" className="block">
                 <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
@@ -183,47 +183,9 @@ export function Hero() {
           <motion.aside
             {...fadeUp(0.82)}
             aria-label="At a glance"
-            className="lg:col-span-4"
+            className="min-w-0 lg:col-span-5 xl:col-span-4"
           >
-            <div className="glass-panel relative overflow-hidden rounded-[1.75rem] p-6 sm:p-7">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent"
-              />
-
-              <div className="flex items-center justify-between gap-4">
-                <p className="eyebrow text-accent-text">At a glance</p>
-                <span aria-hidden="true" className="flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-[var(--violet)]" />
-                  <span className="size-1.5 rounded-full bg-[var(--coral)]" />
-                  <span className="size-1.5 rounded-full bg-[var(--blue)]" />
-                </span>
-              </div>
-
-              <ul className="mt-4">
-                {profileHighlights.map((item, index) => (
-                  <li
-                    key={item.label}
-                    className="border-t border-line py-4 first:border-t-0 first:pt-2 last:pb-0"
-                  >
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-mono text-[10px] tracking-[0.2em] text-accent-text">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                        {item.label}
-                      </p>
-                    </div>
-                    <p className="mt-2 text-[15px] font-semibold leading-snug tracking-[-0.015em] text-foreground">
-                      {item.value}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">
-                      {item.detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <GlanceLanyard />
           </motion.aside>
         </div>
       </div>
@@ -235,7 +197,7 @@ export function Hero() {
         <div className="flex items-center justify-between gap-6 border-t border-line pt-5">
           <a
             href="#work"
-            className="group inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted transition-colors hover:text-foreground"
+            className="group inline-flex min-h-11 items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted transition-colors hover:text-foreground"
           >
             <span className="inline-flex size-8 items-center justify-center rounded-full border border-line-strong transition-colors group-hover:border-accent/50 group-hover:text-foreground">
               <ArrowDown

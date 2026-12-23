@@ -476,6 +476,16 @@
     text-shadow: none;
   }
 
+  /* Italic serif glyphs overhang left of the line box and descend below it;
+     extend the clipped background area so the full "g" in "grounded" stays
+     painted in the gradient. Negative margins keep layout unchanged. */
+  .serif-accent.text-gradient {
+    padding-left: 0.1em;
+    margin-left: -0.1em;
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
+  }
+
   .hairline {
     height: 1px;
     width: 100%;

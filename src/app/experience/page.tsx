@@ -191,7 +191,7 @@ export default function ExperiencePage() {
                               href={role.verificationUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-electric"
+                              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-electric"
                             >
                               Verify credential
                               <ExternalLink
@@ -229,7 +229,7 @@ export default function ExperiencePage() {
                                   href={document.href}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 font-medium text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-foreground"
+                                  className="inline-flex min-h-11 items-center gap-1.5 font-medium text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-foreground"
                                 >
                                   <FileText
                                     aria-hidden="true"

@@ -247,7 +247,7 @@ export default function AboutPage() {
             <Reveal delay={0.1} y={14} className="shrink-0">
               <Link
                 href="/experience"
-                className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
+                className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
               >
                 See where I applied them
                 <ArrowUpRight

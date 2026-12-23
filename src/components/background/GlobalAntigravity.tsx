@@ -29,16 +29,16 @@ const QUALITY_PROFILES: Record<FieldQuality, QualityProfile> = {
     particleSize: 1,
   },
   balanced: {
-    count: 820,
-    maxDevicePixelRatio: 1.6,
+    count: 640,
+    maxDevicePixelRatio: 1.5,
     opacity: 0.96,
     particleSize: 1.05,
   },
   low: {
-    count: 540,
-    maxDevicePixelRatio: 1.4,
+    count: 360,
+    maxDevicePixelRatio: 1.25,
     opacity: 0.9,
-    particleSize: 1.1,
+    particleSize: 1.15,
   },
 };
 

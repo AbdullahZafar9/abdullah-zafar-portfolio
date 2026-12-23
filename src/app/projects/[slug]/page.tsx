@@ -144,7 +144,7 @@ async function ProjectDetail({ params }: ProjectPageProps) {
             <Reveal y={12}>
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-foreground"
+                className="group inline-flex min-h-11 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-foreground"
               >
                 <ArrowLeft
                   aria-hidden="true"
@@ -199,7 +199,7 @@ async function ProjectDetail({ params }: ProjectPageProps) {
                 coverImage={project.coverImage}
                 coverAlt={project.coverAlt}
                 className="mx-auto max-w-6xl shadow-[var(--shadow-cover)]"
-                priority
+                eager
               />
             </Reveal>
 
@@ -298,7 +298,7 @@ async function ProjectDetail({ params }: ProjectPageProps) {
                 <div className="mt-8 border-t border-line pt-6">
                   <Link
                     href="/projects"
-                    className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
+                    className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
                   >
                     Explore all projects
                     <ArrowUpRight
@@ -621,7 +621,7 @@ async function ProjectDetail({ params }: ProjectPageProps) {
               <div className="mt-6 border-t border-line pt-8">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-electric"
+                  className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-electric"
                 >
                   Discuss a similar project
                   <ArrowUpRight

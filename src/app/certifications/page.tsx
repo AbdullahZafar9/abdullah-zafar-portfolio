@@ -80,6 +80,7 @@ export default function CertificationsPage() {
                               `${certification.title} certificate`
                             }
                             fill
+                            loading={index === 0 ? "eager" : "lazy"}
                             sizes={
                               isSingle
                                 ? "(min-width: 1024px) 55vw, 100vw"
@@ -152,7 +153,7 @@ export default function CertificationsPage() {
                                 href={certification.credentialUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 font-medium text-foreground transition-colors hover:text-electric"
+                                className="inline-flex min-h-11 items-center gap-1.5 font-medium text-foreground transition-colors hover:text-electric"
                               >
                                 Verify credential
                                 <ExternalLink
@@ -167,7 +168,7 @@ export default function CertificationsPage() {
                             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                               <Link
                                 href="/experience"
-                                className="inline-flex items-center gap-1.5 font-medium text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-foreground"
+                                className="inline-flex min-h-11 items-center gap-1.5 font-medium text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-foreground"
                               >
                                 <FileText
                                   aria-hidden="true"

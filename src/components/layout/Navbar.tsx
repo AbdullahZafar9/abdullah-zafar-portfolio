@@ -276,16 +276,11 @@ export function Navbar() {
               aria-label="Abdullah Zafar — Home"
               inert={collapsed ? true : undefined}
               aria-hidden={collapsed || undefined}
-              className="group relative z-10 flex shrink-0 items-center gap-2.5 rounded-full"
+              className="group relative z-10 flex min-h-11 shrink-0 items-center gap-2 rounded-full sm:gap-2.5"
             >
               <OrbitMark />
-              <span className="flex items-baseline">
-                <span className="font-serif text-[1.55rem] italic leading-none tracking-[-0.01em] text-foreground">
-                  Abdullah
-                </span>
-                <span className="font-serif text-[1.55rem] italic leading-none text-accent transition-colors duration-300 group-hover:text-[var(--coral)]">
-                  .
-                </span>
+              <span className="whitespace-nowrap font-serif text-[clamp(1.3rem,5.6vw,1.55rem)] italic leading-none tracking-[-0.01em] text-foreground">
+                Abdullah Zafar
               </span>
             </Link>
 
@@ -397,16 +392,11 @@ export function Navbar() {
                 href="/"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Abdullah Zafar — Home"
-                className="flex items-center gap-2.5"
+                className="flex min-h-11 items-center gap-2.5"
               >
                 <OrbitMark />
-                <span className="flex items-baseline">
-                  <span className="font-serif text-[1.65rem] leading-none italic text-foreground">
-                    Abdullah
-                  </span>
-                  <span className="font-serif text-[1.65rem] leading-none italic text-accent">
-                    .
-                  </span>
+                <span className="whitespace-nowrap font-serif text-[1.35rem] italic leading-none text-foreground min-[380px]:text-[1.6rem] sm:text-[1.65rem]">
+                  Abdullah Zafar
                 </span>
               </Link>
 
@@ -485,7 +475,7 @@ export function Navbar() {
                 <Link
                   href={siteConfig.secondaryNavigation[0].href}
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-accent-text"
+                  className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-accent-text"
                 >
                   {siteConfig.secondaryNavigation[0].label}
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -515,7 +505,7 @@ export function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="GitHub"
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
+                      className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                     >
                       <GithubIcon className="size-4" />
                     </a>
@@ -526,7 +516,7 @@ export function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
+                      className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                     >
                       <LinkedinIcon className="size-4" />
                     </a>
@@ -535,7 +525,7 @@ export function Navbar() {
                     <a
                       href={`mailto:${email}`}
                       aria-label="Email"
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
+                      className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors hover:border-accent/45 hover:bg-hover hover:text-foreground"
                     >
                       <Mail className="size-4" aria-hidden="true" />
                     </a>

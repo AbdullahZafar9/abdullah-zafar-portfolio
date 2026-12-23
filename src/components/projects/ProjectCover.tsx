@@ -12,7 +12,7 @@ interface ProjectCoverProps {
   coverAlt?: string;
   index?: string;
   className?: string;
-  priority?: boolean;
+  eager?: boolean;
 }
 
 const ACCENTS: Record<CoverTheme, { primary: string; secondary: string }> = {
@@ -342,7 +342,7 @@ export function ProjectCover({
   coverAlt,
   index,
   className,
-  priority = false,
+  eager = false,
 }: ProjectCoverProps) {
   return (
     <div
@@ -356,7 +356,8 @@ export function ProjectCover({
           src={coverImage}
           alt={coverAlt ?? `${name} project screenshot`}
           fill
-          priority={priority}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : undefined}
           sizes="(min-width: 1024px) 58vw, 100vw"
           className="object-cover transition-transform duration-700 ease-out"
         />

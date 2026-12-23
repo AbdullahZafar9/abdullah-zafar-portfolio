@@ -94,7 +94,7 @@ export function TextReveal({
       >
         {normalizedWords.map((word, index) => (
           <Fragment key={`${word.text}-${index}`}>
-            <span className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom">
+            <span className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] pl-[0.1em] -ml-[0.1em] align-bottom">
               <motion.span
                 className={cn(
                   "inline-block will-change-transform",

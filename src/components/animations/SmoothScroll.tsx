@@ -6,30 +6,54 @@ import Lenis from "lenis";
 import { setActiveLenis } from "@/lib/lenis-store";
 
 /**
- * Adds inertial wheel scrolling on devices that can benefit from it. Lenis is
- * configured to honour reduced-motion preferences automatically, and we skip
- * creating an instance entirely when the visitor asks for reduced motion.
+ * Adds inertial wheel scrolling on fine-pointer desktop devices that can
+ * benefit from it. Touch devices keep their native momentum scrolling and
+ * visitors who ask for reduced motion are skipped entirely.
  */
 export function SmoothScroll() {
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionQuery.matches) return;
+    const pointerQuery = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    );
 
-    const lenis = new Lenis({
-      autoRaf: true,
-      lerp: 0.11,
-      wheelMultiplier: 0.95,
-      anchors: true,
-      autoToggle: true,
-      stopInertiaOnNavigate: true,
-      respectReducedMotion: true,
-    });
+    let lenis: Lenis | null = null;
 
-    setActiveLenis(lenis);
+    const sync = () => {
+      const shouldEnable = pointerQuery.matches && !motionQuery.matches;
+
+      if (shouldEnable && !lenis) {
+        lenis = new Lenis({
+          autoRaf: true,
+          lerp: 0.11,
+          wheelMultiplier: 0.95,
+          anchors: true,
+          autoToggle: true,
+          stopInertiaOnNavigate: true,
+          respectReducedMotion: true,
+        });
+        setActiveLenis(lenis);
+        return;
+      }
+
+      if (!shouldEnable && lenis) {
+        setActiveLenis(null);
+        lenis.destroy();
+        lenis = null;
+      }
+    };
+
+    sync();
+    motionQuery.addEventListener("change", sync);
+    pointerQuery.addEventListener("change", sync);
 
     return () => {
-      setActiveLenis(null);
-      lenis.destroy();
+      motionQuery.removeEventListener("change", sync);
+      pointerQuery.removeEventListener("change", sync);
+      if (lenis) {
+        setActiveLenis(null);
+        lenis.destroy();
+      }
     };
   }, []);
 

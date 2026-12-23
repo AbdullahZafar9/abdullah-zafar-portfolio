@@ -94,9 +94,9 @@ export default function ContactPage() {
                         <li>
                           <a
                             href={`mailto:${email}`}
-                            className="group inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-electric"
+                            className="group inline-flex min-h-11 items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-electric"
                           >
-                            <span className="inline-flex size-9 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors group-hover:border-electric/50 group-hover:text-electric">
+                            <span className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors group-hover:border-electric/50 group-hover:text-electric">
                               <Mail aria-hidden="true" className="size-4" />
                             </span>
                             {email}
@@ -109,9 +109,9 @@ export default function ContactPage() {
                             href={github}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-electric"
+                            className="group inline-flex min-h-11 items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-electric"
                           >
-                            <span className="inline-flex size-9 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors group-hover:border-electric/50 group-hover:text-electric">
+                            <span className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors group-hover:border-electric/50 group-hover:text-electric">
                               <GithubIcon className="size-4" />
                             </span>
                             GitHub
@@ -128,9 +128,9 @@ export default function ContactPage() {
                             href={linkedin}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-electric"
+                            className="group inline-flex min-h-11 items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-electric"
                           >
-                            <span className="inline-flex size-9 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors group-hover:border-electric/50 group-hover:text-electric">
+                            <span className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-tint text-muted transition-colors group-hover:border-electric/50 group-hover:text-electric">
                               <LinkedinIcon className="size-4" />
                             </span>
                             LinkedIn

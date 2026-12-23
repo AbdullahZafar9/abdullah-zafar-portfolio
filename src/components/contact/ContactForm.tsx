@@ -362,6 +362,8 @@ export function ContactForm() {
               type="email"
               inputMode="email"
               autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
               placeholder="you@example.com"
               required
               maxLength={CONTACT_LIMITS.email.max}

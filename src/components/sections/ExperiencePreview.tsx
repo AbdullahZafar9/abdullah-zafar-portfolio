@@ -129,7 +129,7 @@ export function ExperiencePreview() {
 
           <Link
             href="/certifications"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
+            className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
           >
             View certifications
             <ArrowUpRight
