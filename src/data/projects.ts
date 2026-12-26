@@ -505,6 +505,14 @@ export const projects: Project[] = [
           width: 1250,
           height: 875,
         },
+        {
+          src: "/images/projects/urban-bites/admin-dashboard.webp",
+          alt: "Urban Bites admin dashboard with header actions, timeframe filters, order and booking stats, and live kitchen order tabs.",
+          caption:
+            "Admin dashboard — timeframe analytics, live orders, table reservations, and menu products.",
+          width: 1250,
+          height: 566,
+        },
       ],
     },
   },
