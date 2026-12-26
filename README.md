@@ -109,7 +109,7 @@ All content lives in typed data files under `src/data/`. Update these rather tha
 | Datheon performance scorecard | `public/documents/experience/datheon-internship-scorecard.pdf` |
 | Profile photo (WebP, 1000×1000) | `public/images/profile/abdullah-zafar.webp` |
 | Certificate image (WebP) | `public/images/certificates/datheon-internship-certificate.webp` |
-| Project screenshots (1440×900 WebP) | `public/images/projects/<slug>/` |
+| Project screenshots (WebP, dimensions declared in `projects.ts`) | `public/images/projects/<slug>/` |
 | Open Graph image | Generated at build time by `src/app/opengraph-image.tsx` |
 
 ### Editing links, documents, and case studies
@@ -124,8 +124,8 @@ All content lives in typed data files under `src/data/`. Update these rather tha
        src: "/images/projects/singlecart/marketplace.webp",
        alt: "SingleCart digital mall store directory",
        caption: "The digital mall — store directory",
-       width: 1440,
-       height: 900,
+       width: 1140,
+       height: 838,
      },
    ]
    ```

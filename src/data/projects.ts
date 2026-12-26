@@ -14,14 +14,15 @@ export const projects: Project[] = [
     tagline:
       "A three-sided multi-tenant e-commerce platform built around one unified cross-store cart.",
     summary:
-      "A three-sided multi-tenant marketplace built with React, Supabase, and PostgreSQL — unifying multiple boutiques into one cart with RLS-protected tenant data, role-based panels, and real-time order tracking.",
+      "A three-sided multi-tenant marketplace built with React, Supabase, and PostgreSQL — unifying multiple boutiques into one cart with least-privilege RLS, validated order RPCs, service-role Edge Functions, and real-time order tracking.",
     stack: [
       "React",
       "Supabase",
       "PostgreSQL",
       "Row-Level Security",
       "Supabase Auth",
-      "WebSockets",
+      "Edge Functions",
+      "Realtime WebSockets",
       "Role-Based Access",
     ],
     highlights: [
@@ -36,24 +37,24 @@ export const projects: Project[] = [
           "Customer shopping, retailer fulfilment, and mall administration each have dedicated flows.",
       },
       {
-        title: "Tenant isolation with RLS",
+        title: "Validated order RPCs",
         description:
-          "PostgreSQL Row-Level Security policies and automated database triggers enforce strict tenant data isolation.",
+          "Order totals are recomputed server-side from catalog prices, tracking IDs and PINs are generated in PostgreSQL, and doorstep completion requires the customer's PIN with attempt lockout.",
       },
       {
-        title: "Auth and role-based routes",
+        title: "Least-privilege tenant isolation",
         description:
-          "Supabase Auth, server-side credential verification, and role-based route protection guard the admin and retailer panels.",
+          "RLS plus a restricted public storefront view keep contact details private, block direct anonymous order writes, hide store applications, and gate products on approved retailers.",
+      },
+      {
+        title: "Server-side auth Edge Functions",
+        description:
+          "Admin-only provisioning, mobile-number sign-in, and mobile password reset run in Supabase Edge Functions with the service-role key never reaching the browser.",
       },
       {
         title: "Real-time order tracking",
         description:
-          "Real-time order tracking and fulfilment status pipelines are powered by Supabase WebSockets.",
-      },
-      {
-        title: "Account and re-authentication flows",
-        description:
-          "Retailer account provisioning, password recovery, and administrative re-authentication secure sensitive operations.",
+          "Secure Tracking ID + phone-last-4 lookup and fulfilment status pipelines are powered by validated RPCs and Supabase Realtime.",
       },
     ],
     coverTheme: "marketplace",
@@ -68,18 +69,18 @@ export const projects: Project[] = [
     caseStudy: {
       overview: [
         "SingleCart is a three-sided multi-tenant e-commerce platform that brings multiple boutique storefronts under one digital mall. Shoppers fill a single cross-store cart and track doorstep delivery, retailers manage fulfilment from a dedicated panel, and mall administrators oversee the platform.",
-        "The build is centred on secure multi-tenancy: Supabase Auth and server-side credential verification protect role-based routes, while PostgreSQL Row-Level Security policies and automated triggers isolate tenant data. Real-time order updates are delivered through Supabase WebSockets.",
+        "The build is centred on secure multi-tenancy: Supabase Auth, service-role Edge Functions, and role-based routes protect privileged flows, while PostgreSQL Row-Level Security, a restricted storefront view, and validated RPCs isolate tenant data and keep contact PII out of the browser. Real-time order updates are delivered through Supabase Realtime.",
       ],
       role: {
         title: "Full-stack developer",
         summary:
-          "Built the platform's customer, retailer, and admin flows, its Supabase data layer, and its real-time order pipeline.",
+          "Built the platform's customer, retailer, and admin flows, its hardened Supabase data layer, and its real-time order pipeline.",
         responsibilities: [
           "Engineered a three-sided multi-tenant e-commerce platform featuring a unified cross-store shopping cart architecture.",
-          "Implemented Supabase Auth, server-side credential verification, and role-based route protection across admin and retailer panels.",
-          "Designed PostgreSQL Row-Level Security policies and automated database triggers to enforce strict tenant data isolation.",
-          "Developed real-time order tracking and fulfilment status pipelines using Supabase WebSockets.",
-          "Built retailer account provisioning, password recovery, and administrative re-authentication flows for sensitive operations.",
+          "Implemented Supabase Auth, role-based route guards, and service-role Edge Functions for admin-only provisioning, mobile-number sign-in, and mobile password reset.",
+          "Designed PostgreSQL Row-Level Security policies, triggers, and a restricted public storefront view to isolate tenants and keep contact details private.",
+          "Built validated `SECURITY DEFINER` order RPCs that recompute totals server-side, generate tracking IDs and PINs, enforce status transitions, and lock PIN confirmation after repeated failures.",
+          "Developed real-time order tracking and fulfilment status pipelines using Supabase Realtime WebSockets.",
         ],
       },
       architecture: [
@@ -89,19 +90,19 @@ export const projects: Project[] = [
             "React frontend with storefront, retailer, and mall-administration experiences.",
         },
         {
-          layer: "Auth & roles",
+          layer: "Auth & Edge Functions",
           detail:
-            "Supabase Auth with server-side credential verification and role-based route protection for retailer and admin areas.",
+            "Supabase Auth plus Deno Edge Functions for admin-only retailer provisioning, mobile-number sign-in, and mobile password reset — keeping the service-role key server-side.",
         },
         {
           layer: "Data & isolation",
           detail:
-            "PostgreSQL with Row-Level Security policies and automated triggers enforcing tenant data isolation.",
+            "PostgreSQL with Row-Level Security, a least-privilege `public_shops` view, write-only application inserts, and validated RPCs for order creation, tracking, status updates, and PIN confirmation.",
         },
         {
           layer: "Real-time",
           detail:
-            "Supabase WebSockets carry order tracking and fulfilment status updates.",
+            "Supabase Realtime channels carry order and application updates to the retailer and admin panels.",
         },
       ],
       implementation: [
@@ -116,21 +117,36 @@ export const projects: Project[] = [
             "Retailer and administrative areas are gated by role-based route protection, with dedicated provisioning, password recovery, and re-authentication flows for sensitive actions.",
         },
         {
-          title: "Order tracking pipeline",
+          title: "Hardened order and tracking pipeline",
           description:
-            "Orders move through a real-time fulfilment status pipeline, with updates pushed over Supabase WebSockets and surfaced to shoppers as tracked doorstep delivery.",
+            "Orders are created through `create_order`, which recalculates totals from catalog prices and generates tracking IDs and PINs server-side. Customers look up status with Tracking ID + phone last four, and delivery confirmation uses `confirm_order_delivery` with a five-attempt lockout; retailers advance status through `update_order_status`.",
+        },
+        {
+          title: "Private-by-default public surface",
+          description:
+            "The public directory reads `public_shops` without email or phone columns, direct anonymous order writes are revoked, and store applications are insert-only for applicants so applicant PII is never readable from the browser.",
         },
       ],
       technicalDecisions: [
         {
           title: "Row-Level Security in PostgreSQL",
           rationale:
-            "Tenant isolation is enforced in the database with RLS policies and triggers rather than relying only on application-layer checks.",
+            "Tenant isolation and PII protection are enforced in the database with RLS policies, explicit table privileges, and triggers rather than relying only on application-layer checks.",
+        },
+        {
+          title: "Database-validated RPC boundaries",
+          rationale:
+            "Order creation, status transitions, tracking, and PIN confirmation go through `SECURITY DEFINER` functions that validate inputs, recompute prices, return minimal fields, and enforce pipeline transitions and lockouts.",
+        },
+        {
+          title: "Service-role Edge Functions",
+          rationale:
+            "Identity lookups by mobile number and admin-only account provisioning need service-role access; running them in Edge Functions keeps that key off the client and lets public signup stay disabled.",
         },
         {
           title: "Supabase as the backend",
           rationale:
-            "Supabase combines authentication, PostgreSQL, and real-time channels in one platform, matching the need for secure tenant data and live order updates.",
+            "Supabase combines authentication, PostgreSQL, Edge Functions, and real-time channels in one platform, matching the need for secure tenant data and live order updates.",
         },
       ],
       screenshots: [
@@ -139,16 +155,56 @@ export const projects: Project[] = [
           alt: "SingleCart landing page with the headline One Unified Cart. Infinite Boutiques.",
           caption:
             "Landing page — one unified cart spanning boutique storefronts.",
-          width: 1440,
-          height: 900,
+          width: 1140,
+          height: 838,
         },
         {
           src: "/images/projects/singlecart/marketplace.webp",
           alt: "SingleCart digital mall listing boutique stores with category filters and a search bar.",
           caption:
             "The digital mall — store directory with categories, search, and featured boutiques.",
-          width: 1440,
-          height: 900,
+          width: 1140,
+          height: 838,
+        },
+        {
+          src: "/images/projects/singlecart/storefront.webp",
+          alt: "SingleCart boutique storefront showing the Kinetics Apparel Co. catalog with product cards and Add buttons.",
+          caption:
+            "Boutique storefront — category filters and product catalog for a single merchant.",
+          width: 1140,
+          height: 838,
+        },
+        {
+          src: "/images/projects/singlecart/cart.webp",
+          alt: "SingleCart slide-out cart drawer with a product, quantity stepper, and instant checkout button.",
+          caption:
+            "Unified cart — items from multiple boutiques stay in one bag.",
+          width: 1140,
+          height: 838,
+        },
+        {
+          src: "/images/projects/singlecart/checkout.webp",
+          alt: "SingleCart cash-on-delivery checkout modal with recipient, phone, and delivery address fields.",
+          caption:
+            "Doorstep checkout — cash-on-delivery details create per-store orders via validated RPCs.",
+          width: 1140,
+          height: 838,
+        },
+        {
+          src: "/images/projects/singlecart/tracker-status.webp",
+          alt: "SingleCart order tracker showing a tracked order's status pipeline, items, and doorstep PIN confirmation form.",
+          caption:
+            "Private order tracking — Tracking ID plus phone last four reveals safe status fields only.",
+          width: 1140,
+          height: 838,
+        },
+        {
+          src: "/images/projects/singlecart/retailer-dashboard.webp",
+          alt: "SingleCart retailer operations dashboard with order metrics, incoming order cards, and fulfilment controls.",
+          caption:
+            "Retailer operations — live order queue, catalog management, and fulfilment status actions.",
+          width: 1140,
+          height: 838,
         },
       ],
     },
