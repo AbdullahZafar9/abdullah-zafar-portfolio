@@ -117,8 +117,11 @@ export default function AboutPage() {
                     cart. Vignette is a photography and editorial platform
                     focused on scroll-driven motion, AVIF/WebP media, and CDN
                     delivery. Urban Bites is a cafe and dining platform built
-                    with React, React Router, and Supabase, covering dynamic
-                    menu management, filtering, and bookings. Skin Vision is a
+                    with React, React Router, and Supabase, spanning
+                    configurable menu ordering, dine-in and takeaway checkout,
+                    table booking, and a real-time barista admin dashboard
+                    protected by Supabase Auth and Row-Level Security. Skin
+                    Vision is a
                     Flutter mobile application integrating Firebase, an AI
                     inference API, image processing, AES encryption, and
                     geolocation.

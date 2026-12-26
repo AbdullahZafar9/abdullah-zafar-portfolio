@@ -296,49 +296,57 @@ export const projects: Project[] = [
     slug: "urban-bites",
     name: "Urban Bites",
     category: "Cafe & Dining Platform",
-    focus: "Dynamic Menu & Table-Booking Workflows",
+    focus: "Secure Ordering, Table Booking & Admin Operations",
     tagline:
-      "A dynamic cafe and dining platform for real-time menus, multi-field filtering, and table booking.",
+      "A full-stack cafe and dining platform with configurable ordering, table booking, and an RLS-protected barista operations dashboard.",
     summary:
-      "A responsive cafe and dining platform built with React, React Router, Supabase, and modular CSS custom properties — featuring dynamic menu management, multi-field filtering, menu configurators, and multi-step booking workflows with local persistence.",
+      "A full-stack cafe and dining platform built with React, React Router, and Supabase — combining a multi-category menu, configurable ordering, dine-in and takeaway checkout, table reservations, and a role-gated admin dashboard backed by PostgreSQL Row-Level Security and real-time updates.",
     stack: [
       "React",
       "React Router",
       "Supabase",
       "PostgreSQL",
+      "Supabase Auth",
+      "Row-Level Security",
+      "Supabase Realtime",
       "CSS Custom Properties",
     ],
     highlights: [
       {
-        title: "Real-time menu management",
+        title: "Configurable ordering & checkout",
         description:
-          "Relational Supabase schemas power dynamic menu management.",
+          "Thirty dishes across five categories support instant search, recipe details, barista-style customizers, and a unified dine-in, takeaway, or delivery checkout.",
       },
       {
-        title: "Multi-field filtering",
+        title: "Barista & admin operations",
         description:
-          "Guests can filter menu items across multiple fields, including categories and search.",
+          "A dedicated operations dashboard manages live orders, reservations, menu products, and date-range sales analytics.",
       },
       {
-        title: "Interactive menu configurators",
+        title: "Protected admin access",
         description:
-          "Menu items can be configured interactively within the ordering flow.",
+          "Supabase Auth with app_metadata role checks gates the admin portal, and destructive actions require password re-authentication.",
       },
       {
-        title: "Multi-step table booking",
+        title: "Row-Level Security boundary",
         description:
-          "Table reservations run through a multi-step booking workflow with local persistence.",
+          "PostgreSQL RLS enforces least privilege: public menu reads, anonymous order and reservation inserts, and admin-only mutations for orders, reservations, and products.",
       },
       {
-        title: "Responsive React Router frontend",
+        title: "PII-safe table availability",
         description:
-          "The interface uses React Router and modular CSS custom properties for responsive theming.",
+          "A SECURITY DEFINER RPC exposes only date, time slot, and seating zone for live availability without granting anonymous reads on guest details.",
+      },
+      {
+        title: "Real-time operations feed",
+        description:
+          "Supabase Realtime streams incoming orders and reservations to the admin dashboard as they happen.",
       },
     ],
     coverTheme: "dining",
-    coverImage: "/images/projects/urban-bites/menu.webp",
+    coverImage: "/images/projects/urban-bites/landing.webp",
     coverAlt:
-      "Urban Bites daily menu page with category filters and cards showing coffee photographs, prices, and order buttons.",
+      "Urban Bites landing screen with the UrbanBites wordmark, tagline, and Explore Menu & Order button over a dark coffee backdrop.",
     links: {
       demo: "https://urbanbites-app.vercel.app/",
       github: "https://github.com/AbdullahZafar9/urban_bites",
@@ -346,72 +354,156 @@ export const projects: Project[] = [
     featured: true,
     caseStudy: {
       overview: [
-        "Urban Bites is a cafe and dining web application built with React, React Router, and Supabase. It combines a dynamic menu, multi-field filtering, interactive configurators, and table-booking workflows in a responsive interface.",
-        "Relational Supabase schemas back live menu management, while modular CSS custom properties keep the dining experience consistent across screen sizes.",
+        "Urban Bites is a cafe and dining web application built with React, React Router, and Supabase. Guests explore a thirty-dish menu across five categories, configure drinks and dishes, and move through a single checkout that supports dine-in table booking, takeaway, and delivery.",
+        "Behind the counter, a role-gated barista and admin dashboard tracks live orders and reservations, manages menu products, and visualises sales over custom date ranges. Supabase Auth, PostgreSQL Row-Level Security, and real-time subscriptions carry the platform's operational and security model.",
       ],
       role: {
-        title: "Developer",
+        title: "Full-stack developer",
         summary:
-          "Built the dining platform's frontend, Supabase data layer, and ordering and booking workflows.",
+          "Built the customer ordering experience, the Supabase data and auth layer, and the real-time admin operations dashboard.",
         responsibilities: [
-          "Built a responsive dining web interface with React, React Router, and modular CSS custom properties.",
-          "Integrated relational Supabase database schemas for real-time menu management and multi-field filtering.",
-          "Developed interactive menu configurators and multi-step table-booking workflows with local persistence.",
+          "Built a responsive dining frontend with React, React Router, and a persisted light/dark espresso theme using modular CSS custom properties.",
+          "Implemented configurable menu ordering, recipe detail flows, dine-in, takeaway, and delivery checkout modes, and digital receipt generation.",
+          "Designed Supabase schemas and Row-Level Security policies for menu products, orders, reservations, and admin-only operations.",
+          "Built a barista and admin operations dashboard with live order and reservation queues, status management, product management, and date-range analytics.",
+          "Added Supabase Auth with app_metadata role claims, password re-authentication for sensitive actions, and a SECURITY DEFINER RPC for PII-safe table availability.",
         ],
       },
       architecture: [
         {
           layer: "Frontend",
-          detail: "React with React Router and modular CSS custom properties.",
+          detail:
+            "React 18 with React Router, modular CSS custom properties, and a persisted light/dark espresso theme.",
+        },
+        {
+          layer: "Auth & access control",
+          detail:
+            "Supabase Auth with app_metadata admin role checks in the route guard; PostgreSQL RLS policies and grants enforce least privilege for anon and authenticated roles.",
         },
         {
           layer: "Data",
           detail:
-            "Supabase relational schemas providing live menu data and multi-field filtering.",
+            "Supabase PostgreSQL tables for products, orders, and reservations, plus a SECURITY DEFINER get_reserved_slots() RPC for anonymous table availability.",
+        },
+        {
+          layer: "Real-time",
+          detail:
+            "Supabase Realtime postgres_changes subscriptions push incoming orders and reservations to the admin dashboard.",
         },
         {
           layer: "Client state",
           detail:
-            "Menu configurator state and multi-step booking progress persist locally across the flow.",
+            "Cart, favorites, theme, and checkout progress persist in localStorage while orders and reservations sync to Supabase.",
         },
       ],
       implementation: [
         {
-          title: "Dynamic menu and filters",
+          title: "Configurable menu and dish details",
           description:
-            "Menu items are managed through Supabase and can be filtered across multiple fields, with categories spanning beverages, breakfast, lunch, desserts, and snacks.",
+            "Thirty dishes across beverages, breakfast, lunch, desserts, and snacks support instant multi-field search, category filters, recipe cards, and configurators for milk, temperature, ice, sweetness, drizzles, and add-ons.",
         },
         {
-          title: "Interactive menu configurators",
+          title: "Unified checkout and table booking",
           description:
-            "Configurators let guests customise menu items during the ordering flow.",
+            "Guests choose Dine-In, Takeaway, or Delivery in one checkout; Dine-In adds date, party size, arrival slot, and seating atmosphere, with live table availability served by the get_reserved_slots() RPC.",
         },
         {
-          title: "Table booking workflow",
+          title: "Admin operations dashboard",
           description:
-            "Reservations follow a multi-step workflow that keeps guest progress persisted locally between steps.",
+            "A barista station surfaces incoming orders and reservations over Realtime, supports kitchen status and payment transitions, product add and delete with password re-authentication, and date-range performance analytics.",
+        },
+        {
+          title: "RLS-first security model",
+          description:
+            "Orders and reservations accept anonymous inserts but reject anonymous reads; admin reads and mutations require an authenticated JWT with app_metadata.role set to admin; products remain publicly readable but admin-writable.",
         },
       ],
       technicalDecisions: [
         {
-          title: "Supabase for menu data",
+          title: "Row-Level Security as the access boundary",
           rationale:
-            "Relational Supabase schemas support dynamic menu management and multi-field filtering without a separate backend.",
+            "Because the app uses only the Supabase publishable key in the browser, table privileges and RLS policies — not client-side checks — enforce who can read or mutate orders, reservations, and products.",
         },
         {
-          title: "Local persistence in booking",
+          title: "app_metadata for the admin role",
           rationale:
-            "Multi-step booking state is persisted locally as guests move through the reservation flow.",
+            "The admin role lives in app_metadata, which end users cannot edit (unlike user_metadata), and is read consistently by the client guard and the RLS helper function.",
+        },
+        {
+          title: "RPC instead of anonymous table reads",
+          rationale:
+            "Table availability needed to be public while guest details had to stay private. A SECURITY DEFINER function returns only four non-PII columns from confirmed and seated reservations.",
+        },
+        {
+          title: "Supabase Realtime for operations",
+          rationale:
+            "Orders and reservations stream to the admin station through postgres_changes subscriptions, keeping the kitchen queue and table status current without polling.",
         },
       ],
       screenshots: [
         {
-          src: "/images/projects/urban-bites/menu.webp",
-          alt: "Urban Bites menu page showing category filters and menu cards with photographs, prices, and order buttons.",
+          src: "/images/projects/urban-bites/landing.webp",
+          alt: "Urban Bites landing screen with the UrbanBites wordmark, tagline, and Explore Menu & Order button over a dark coffee backdrop.",
           caption:
-            "Daily menu — category filters, search, and item cards with ordering actions.",
-          width: 1440,
-          height: 900,
+            "Landing screen — artisanal hero with the Explore Menu & Order call to action.",
+          width: 1250,
+          height: 875,
+        },
+        {
+          src: "/images/projects/urban-bites/menu.webp",
+          alt: "Urban Bites daily menu with search, category filters, and dish sections in the light theme.",
+          caption:
+            "Daily menu — search, category filters, and thirty dishes across five sections.",
+          width: 1250,
+          height: 875,
+        },
+        {
+          src: "/images/projects/urban-bites/menu-dishes.webp",
+          alt: "Urban Bites dish cards with price badges, dietary tags, save buttons, and Order and Details actions.",
+          caption:
+            "Dish cards — price badges, dietary tags, and quick Order or Details actions.",
+          width: 1250,
+          height: 875,
+        },
+        {
+          src: "/images/projects/urban-bites/recipe-modal.webp",
+          alt: "Urban Bites recipe modal showing tasting notes, preparation time, calories, portion size, and a customize and order button.",
+          caption:
+            "Recipe modal — tasting notes, preparation time, calories, and portion details.",
+          width: 1250,
+          height: 875,
+        },
+        {
+          src: "/images/projects/urban-bites/customizer.webp",
+          alt: "Urban Bites barista customizer with milk, temperature, sweetness, drizzle, and add-on options with live pricing.",
+          caption:
+            "Barista customizer — milk, temperature, sweetness, drizzle, and add-ons with live pricing.",
+          width: 1250,
+          height: 875,
+        },
+        {
+          src: "/images/projects/urban-bites/cart.webp",
+          alt: "Urban Bites slide-out cart drawer with a configured item, quantity stepper, tax line, and checkout button.",
+          caption:
+            "Slide-out cart — configured line items, quantity steppers, tax, and order total.",
+          width: 1250,
+          height: 875,
+        },
+        {
+          src: "/images/projects/urban-bites/checkout.webp",
+          alt: "Urban Bites checkout modal with dine-in, takeaway, and delivery options plus table booking fields and live availability.",
+          caption:
+            "Checkout — dine-in, takeaway, or delivery with table booking and live availability.",
+          width: 1250,
+          height: 875,
+        },
+        {
+          src: "/images/projects/urban-bites/admin-login.webp",
+          alt: "Urban Bites barista and admin portal login screen with email and password fields.",
+          caption:
+            "Admin portal — Supabase Auth login for the barista and operations dashboard.",
+          width: 1250,
+          height: 875,
         },
       ],
     },
