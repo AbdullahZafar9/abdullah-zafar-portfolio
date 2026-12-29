@@ -447,11 +447,11 @@ export const projects: Project[] = [
         },
         {
           src: "/images/projects/vignette/manifesto.webp",
-          alt: "Vignette kinetic manifesto reading Beyond the Ordinary Frame in ivory serif type with Ordinary highlighted in champagne gold over a warm dark grain backdrop.",
+          alt: "Vignette curatorial manifesto titled The Art of Seeing Beyond the Ordinary Frame in ivory serif capitals with Art and Ordinary in champagne gold, followed by a short statement on precision medium format optics.",
           caption:
-            "Kinetic manifesto — scroll-linked headline typography with a selective champagne-gold highlight.",
+            "Curatorial manifesto — the full scroll-linked headline and statement with selective champagne-gold highlights.",
           width: 1440,
-          height: 900,
+          height: 650,
         },
         {
           src: "/images/projects/vignette/scroll-zoom.webp",
