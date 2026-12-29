@@ -259,51 +259,62 @@ export const projects: Project[] = [
     slug: "vignette",
     name: "Vignette",
     category: "Photography & Editorial Platform",
-    focus: "Technical Motion Architecture & Media Optimization",
+    focus: "Immersive Scroll Choreography & Ambient Darkroom Design",
     tagline:
-      "A photography and editorial archive shaped by scroll-driven motion and optimized media delivery.",
+      "A living darkroom of a photography archive — scroll-driven editorial storytelling wrapped in film grain, warm light leaks, and a custom fluid cursor.",
     summary:
-      "An editorial photography archive built with Next.js, React, and TypeScript — pairing scroll-driven motion choreography with AVIF/WebP media delivered through a CDN.",
+      "An editorial photography monograph built with Next.js 16, React 19, Framer Motion, and Lenis — blending a global live darkroom backdrop, scroll-choreographed typography, a horizontal panoramic filmstrip, and a telemetry lightbox with Cloudinary-delivered media.",
     stack: [
-      "Next.js",
-      "React",
+      "Next.js 16",
+      "React 19",
       "TypeScript",
-      "Scroll-Driven Motion",
-      "AVIF",
-      "WebP",
-      "CDN",
+      "Tailwind CSS v4",
+      "Framer Motion",
+      "Lenis",
+      "Cloudinary",
+      "canvas-confetti",
     ],
     highlights: [
       {
-        title: "Scroll-driven storytelling",
+        title: "Live darkroom atmosphere",
         description:
-          "Sections unfold through scroll-driven interactions, including a progressive optical zoom study and a staggered plate archive.",
+          "A fixed AmbientBackdrop sits behind every section with animated film grain, slowly drifting umber light leaks, counter-rotating aperture rings, and dust motes that respond subtly to the pointer.",
       },
       {
-        title: "Custom motion choreography",
+        title: "Scroll-choreographed quotes",
         description:
-          "Client-side motion is choreographed across devices, from progressive reveals to parallax galleries.",
+          "Oversized editorial quotes drift in from opposing directions as they enter the viewport and fade as they leave — natural page flow with no pinned screens.",
       },
       {
-        title: "Modern image formats",
+        title: "Precision fluid cursor",
         description:
-          "Archive imagery is served in optimized AVIF and WebP formats.",
+          "A spring-driven dot, champagne-gold ring, and fading particle trail become the only pointer on desktop, expanding contextually over controls and photographic plates.",
       },
       {
-        title: "Automated CDN delivery",
+        title: "Horizontal panoramic filmstrip",
         description:
-          "An automated cloud CDN asset delivery pipeline distributes optimized imagery.",
+          "Landscape plates travel sideways across the viewport as the page scrolls vertically, turning the archive into a cinematic gallery sequence.",
       },
       {
-        title: "Typed Next.js build",
+        title: "Expanding curtain reveal",
         description:
-          "The platform is built with Next.js, React, and TypeScript.",
+          "A framed landscape plate grows from a rounded window to full-bleed as it enters view, closing the exhibition with a monumental analog title.",
+      },
+      {
+        title: "Telemetry lightbox",
+        description:
+          "Every plate opens a full-screen lightbox with EXIF telemetry, zoom controls, keyboard navigation, copyable chromatic palettes, and prev/next controls.",
+      },
+      {
+        title: "Cloudinary media pipeline",
+        description:
+          "Archive photography is served from Cloudinary with responsive sizing and modern formats, keeping a media-heavy editorial experience fast.",
       },
     ],
     coverTheme: "editorial",
     coverImage: "/images/projects/vignette/hero.webp",
     coverAlt:
-      "Vignette archive landing screen with the word VIGNETTE in large serif type against a dark background.",
+      "Vignette archive landing screen with the word VIGNETTE in large ivory serif type over a warm near-black backdrop with faint champagne aperture rings and drifting light leaks.",
     links: {
       demo: "https://vignette-archive.vercel.app/",
       github: "https://github.com/AbdullahZafar9/vignette",
@@ -311,83 +322,190 @@ export const projects: Project[] = [
     featured: true,
     caseStudy: {
       overview: [
-        "Vignette is a photography and editorial platform built with Next.js, React, and TypeScript. It presents a curated archive as a long-form editorial monograph, with sections for curatorial philosophy, an optical zoom study, a staggered plate gallery, and extracted colour palettes.",
-        "Its technical focus is motion architecture and media optimization: scroll-driven interactions choreograph how each section enters the viewport, while images are delivered in AVIF and WebP through an automated cloud CDN pipeline.",
+        "Vignette is a photography and editorial archive built with Next.js 16, React 19, and TypeScript, designed as a long-form exhibition rather than a conventional portfolio. It begins with a typographic optical-aperture hero, moves through kinetic manifesto typography, a multi-phase optical zoom study, staggered vertical plates, a horizontal panoramic filmstrip, and an expanding curtain reveal, and closes with a curatorial profile and footer.",
+        "The refresh reimagines the experience as a warm darkroom: near-black umber surfaces, ivory typography, and restrained champagne gold sit beneath a global live backdrop of film grain, drifting light leaks, slow aperture rings, and dust motes. Quotes, gallery sections, and the footer all render transparently so the atmosphere is continuous site-wide.",
+        "Interaction is tuned to feel physical without hijacking the page: Framer Motion drives scroll-linked reveals and natural-flow quote choreography, Lenis provides inertial scrolling on fine-pointer devices, and a custom fluid cursor becomes the site's only desktop pointer while remaining disabled on touch devices and under reduced motion.",
       ],
       role: {
-        title: "Developer",
+        title: "Designer & developer",
         summary:
-          "Built the editorial platform, its scroll-driven motion system, and its media delivery pipeline, and curated the photographic archive presented on the site.",
+          "Designed and built the visual refresh and the underlying motion system — the ambient darkroom backdrop, warm palette, fluid cursor, scroll-driven galleries, telemetry lightbox, and Cloudinary media pipeline.",
         responsibilities: [
-          "Built an editorial photography platform with Next.js, React, and TypeScript.",
-          "Implemented scroll-driven interactions and custom client-side motion choreography across devices.",
-          "Configured automated cloud CDN asset delivery to serve optimized AVIF and WebP imagery.",
+          "Directed the visual refresh from flat black to a warm darkroom palette — near-black umber surfaces, warm ivory typography, muted warm grey, and restrained champagne gold.",
+          "Built the global AmbientBackdrop with film grain, drifting light leaks, counter-rotating aperture rings, and dust motes, with pointer drift on desktop and `prefers-reduced-motion` support.",
+          "Rewrote the desktop FluidCursor with a native-cursor hide class, spring-driven dot and ring, fading particle trail, and contextual hover states for interactive controls and gallery plates.",
+          "Converted the intersecting quote section to natural-flow scroll choreography with fade-out on exit, removing pinned screens in favor of responsive scroll-linked transforms.",
+          "Engineered the scroll-driven gallery sections — optical zoom study, staggered parallax plates, horizontal panoramic filmstrip, and expanding curtain reveal — using Framer Motion `useScroll` and `useTransform`.",
+          "Built the fullscreen telemetry lightbox with EXIF metadata, zoom controls, keyboard navigation, and copyable extracted colour palettes.",
+          "Configured Cloudinary-backed delivery for the 23-photo archive and tuned responsive image sizing.",
         ],
       },
       architecture: [
         {
           layer: "Framework",
-          detail: "Next.js with React and TypeScript.",
+          detail:
+            "Next.js 16 App Router with React 19, TypeScript, and Tailwind CSS v4, deployed on Vercel.",
         },
         {
-          layer: "Motion",
+          layer: "Motion & atmosphere",
           detail:
-            "Scroll-driven interactions and client-side motion choreography control reveals, parallax plates, and the optical zoom study.",
+            "Framer Motion 13 drives scroll-linked `useScroll`/`useTransform` choreography; Lenis 1.3 provides smooth inertia scrolling on fine pointers; a global `AmbientBackdrop` renders the live darkroom layer behind every section.",
+        },
+        {
+          layer: "Interaction",
+          detail:
+            "A custom `FluidCursor` hides the native pointer via `html.custom-cursor-enabled` only when active, while a fullscreen `PhotoLightbox` handles zoom, telemetry, palette copying, and prev/next navigation across the archive.",
         },
         {
           layer: "Media",
           detail:
-            "AVIF and WebP assets are produced and distributed through an automated cloud CDN pipeline.",
+            "23 curated photographs with EXIF, palette, and location metadata are delivered through Cloudinary as the primary CDN, with optional local fallbacks and `next/image` responsive loading.",
         },
       ],
       implementation: [
         {
-          title: "Editorial scroll architecture",
+          title: "Live darkroom backdrop",
           description:
-            "Long-form sections — curatorial philosophy, a multi-phase frame study, and a vertical plate archive — are sequenced as scroll-linked experiences rather than static pages.",
+            "`AmbientBackdrop` is mounted once in the root layout so it persists behind every section: an animated film-grain layer, three slowly drifting warm light leaks, a pair of counter-rotating aperture rings, and sparse dust motes. Sections were made transparent so the atmosphere is continuous, and animations pause under `prefers-reduced-motion`.",
+        },
+        {
+          title: "Warm darkroom palette",
+          description:
+            "Design tokens moved from flat `#0A0A0A` black to near-black `#070605`–`#0B0908` surfaces, warm ivory `#F2EEE6` type, muted grey `#A8A29A`, and champagne gold accents reserved for HUD labels, hairlines, and selective highlights.",
+        },
+        {
+          title: "Scroll-written quotes",
+          description:
+            "The “Silence captured at 1/500th of a second” quote now rises naturally with the page: its two lines slide in from opposite sides and settle around viewport center before fading as they exit, with only the shutter value picked out in champagne gold.",
+        },
+        {
+          title: "Fluid pointer",
+          description:
+            "`FluidCursor` combines a spring-followed ivory dot, a champagne-gold ring, and a fading particle trail. The ring expands over interactive controls and further over gallery plates, and native pointer hiding is gated behind a class so the standard cursor remains as a no-JavaScript fallback. Touch devices are untouched.",
         },
         {
           title: "Optical zoom study",
           description:
-            "An 'Anatomy of a Master Frame' section magnifies a photograph progressively as the visitor scrolls, paired with notes on composition, natural light, and colour.",
+            "An “Anatomy of a Master Frame” section magnifies a feline field portrait progressively as the visitor scrolls, overlaying optical HUD telemetry across the frame.",
         },
         {
-          title: "Chromatic palette extraction",
+          title: "Panoramic filmstrip & curtain reveal",
           description:
-            "Archive plates include extracted colour palettes that can be copied as hex values.",
+            "Landscape plates are translated horizontally across a tall gallery as the page scrolls, while the closing valley panorama expands from a rounded 70%-width frame to full-bleed with a counter-balanced image scale.",
         },
         {
-          title: "Media delivery",
+          title: "Telemetry lightbox & palette extraction",
           description:
-            "Images are optimized into AVIF and WebP and served through a CDN to support a media-heavy editorial experience.",
+            "Opening any plate reveals a fullscreen dossier — title, category, camera system, focal length, aperture, shutter speed, ISO, coordinates, and a copyable chromatic palette — with zoom, prev/next, and Escape/arrow-key support.",
+        },
+        {
+          title: "Cloudinary media pipeline",
+          description:
+            "The 23-plate archive is published through Cloudinary with per-photo metadata, responsive sizing, and modern delivery formats, with local assets available as a development fallback.",
         },
       ],
       technicalDecisions: [
         {
-          title: "Modern image formats with CDN delivery",
+          title: "Global ambient layer instead of per-section decoration",
           rationale:
-            "AVIF and WebP keep image payloads small while the cloud CDN pipeline handles distribution for a media-heavy archive.",
+            "Mounting one fixed backdrop in the root layout keeps the film grain, light leaks, aperture rings, and dust motes continuous across the whole monograph, removes duplicated hero decoration, and uses GPU-friendly transform and opacity animations.",
         },
         {
-          title: "Client-side motion choreography",
+          title: "Natural-flow quotes instead of pinned screens",
           rationale:
-            "Scroll-driven interactions and custom client-side motion are tuned across devices so the editorial presentation stays fluid on each viewport.",
+            "Pinning a quote interrupts scrolling and can feel like a hijacked viewport. Natural-flow choreography — slide-in, settle, fade-out — keeps the quote integrated with the page while still delivering the editorial reveal.",
+        },
+        {
+          title: "Pointer hiding gated behind a class",
+          rationale:
+            "The native cursor is hidden only after the custom cursor has mounted and only on fine-pointer devices. That avoids an invisible pointer when JavaScript is unavailable or when the user is on touch.",
+        },
+        {
+          title: "Framer Motion scroll transforms",
+          rationale:
+            "`useScroll` and `useTransform` produce scroll-linked motion that can be scrubbed smoothly with Lenis inertia, without per-frame React state updates.",
+        },
+        {
+          title: "Reduced-motion support",
+          rationale:
+            "Ambient animations stop and dust motes hide under `prefers-reduced-motion: reduce`, while custom pointer effects are disabled entirely, keeping the editorial experience accessible.",
+        },
+        {
+          title: "Cloudinary-backed delivery",
+          rationale:
+            "A 23-photo archive needs responsive resizing, modern formats, and reliable global delivery; Cloudinary provides transformations and CDN caching without committing large binaries to the repository.",
         },
       ],
       screenshots: [
         {
           src: "/images/projects/vignette/hero.webp",
-          alt: "Vignette archive landing screen showing the title VIGNETTE in large serif letters and the subtitle Curated by Abdullah Zafar.",
+          alt: "Vignette archive landing screen with the word VIGNETTE in large ivory serif type over a warm near-black backdrop with champagne aperture rings and drifting light leaks.",
           caption:
-            "Archive landing — a typographic hero introducing the monograph.",
+            "Archive landing — warm darkroom hero with champagne aperture rings, film grain, and amber light leaks.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/images/projects/vignette/manifesto.webp",
+          alt: "Vignette kinetic manifesto reading Beyond the Ordinary Frame in ivory serif type with Ordinary highlighted in champagne gold over a warm dark grain backdrop.",
+          caption:
+            "Kinetic manifesto — scroll-linked headline typography with a selective champagne-gold highlight.",
           width: 1440,
           height: 900,
         },
         {
           src: "/images/projects/vignette/scroll-zoom.webp",
-          alt: "Vignette Anatomy of a Master Frame section showing a photograph of a cat in grass with a magnification indicator.",
+          alt: "Vignette Anatomy of a Master Frame section showing a cat portrait with a Scroll to Zoom Deep overlay and optical telemetry labels.",
           caption:
             "Optical zoom study — progressive magnification inside 'Anatomy of a Master Frame'.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/images/projects/vignette/quote.webp",
+          alt: "Vignette scroll quote reading Silence Captured at 1/500th of a Second in ivory serif type with 1/500th in champagne gold.",
+          caption:
+            "Natural-flow quote — opposing lines slide in and settle as the page scrolls, highlighting 1/500th in gold.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/images/projects/vignette/vertical-plates.webp",
+          alt: "Vignette Vertical Plates archive showing staggered portrait cards of a white cat on a walkway and a white flower against a dark wall.",
+          caption:
+            "The vertical archive — staggered 3:4 plates with curatorial captions drifting at their own parallax pace.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/images/projects/vignette/horizontal-strip.webp",
+          alt: "Vignette The Horizontal Horizons section with panoramic landscape cards of foliage, sky, and a highway scrolling horizontally.",
+          caption:
+            "The horizontal horizons — a scroll-driven panoramic filmstrip of landscape plates.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/images/projects/vignette/curtain-reveal.webp",
+          alt: "Vignette curtain reveal section with a full-bleed valley panorama under a clouded sky and the headline Monument to Analog Patience over it.",
+          caption:
+            "Expanding curtain reveal — the closing valley panorama unfurls to full-bleed with a monumental title.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/images/projects/vignette/lightbox.webp",
+          alt: "Vignette telemetry lightbox showing the Walkway Feline Study photograph beside an Optical Telemetry and Archival Record panel with camera settings, coordinates, and extracted colour swatches.",
+          caption:
+            "Telemetry lightbox — EXIF settings, coordinates, zoom controls, and a copyable chromatic palette for every plate.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/images/projects/vignette/author-profile.webp",
+          alt: "Vignette curatorial profile section titled Where Visual Arts Meet Modern Engineering with a portrait of Abdullah Zafar, archive statistics, and social links.",
+          caption:
+            "Curatorial profile — archive stats, practice pillars, and social links for Abdullah Zafar.",
           width: 1440,
           height: 900,
         },

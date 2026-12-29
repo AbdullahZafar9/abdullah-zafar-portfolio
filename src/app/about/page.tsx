@@ -115,9 +115,10 @@ export default function AboutPage() {
                     PostgreSQL, Row-Level Security, role-based authorization,
                     and real-time updates, pairing an editorial Galleria
                     storefront with a unified cross-store cart and cart-level
-                    tracking. Vignette is a photography and editorial platform
-                    focused on scroll-driven motion, AVIF/WebP media, and CDN
-                    delivery. Urban Bites is a cafe and dining platform built
+                    tracking. Vignette is a photography and editorial archive that
+                    pairs scroll-driven motion with a living darkroom backdrop of
+                    film grain, warm light leaks, and a custom fluid cursor over
+                    Cloudinary-delivered media. Urban Bites is a cafe and dining platform built
                     with React, React Router, and Supabase, spanning
                     configurable menu ordering, dine-in and takeaway checkout,
                     table booking, and a real-time barista admin dashboard
