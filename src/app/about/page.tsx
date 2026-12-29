@@ -113,8 +113,9 @@ export default function AboutPage() {
                     My project work spans four builds. SingleCart is a
                     multi-tenant SaaS marketplace built on Supabase Auth,
                     PostgreSQL, Row-Level Security, role-based authorization,
-                    and real-time updates, with a unified cross-store shopping
-                    cart. Vignette is a photography and editorial platform
+                    and real-time updates, pairing an editorial Galleria
+                    storefront with a unified cross-store cart and cart-level
+                    tracking. Vignette is a photography and editorial platform
                     focused on scroll-driven motion, AVIF/WebP media, and CDN
                     delivery. Urban Bites is a cafe and dining platform built
                     with React, React Router, and Supabase, spanning

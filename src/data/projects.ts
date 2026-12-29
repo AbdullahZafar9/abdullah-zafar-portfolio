@@ -10,11 +10,11 @@ export const projects: Project[] = [
     slug: "singlecart",
     name: "SingleCart",
     category: "Multi-Tenant SaaS Marketplace",
-    focus: "Multi-Tenant Architecture & Unified Cross-Store Cart",
+    focus: "Multi-Tenant Architecture, Unified Cart & Cart-Level Tracking",
     tagline:
-      "A three-sided multi-tenant e-commerce platform built around one unified cross-store cart.",
+      "A three-sided multi-tenant digital galleria built around one unified cross-store cart and cart-level tracking.",
     summary:
-      "A three-sided multi-tenant marketplace built with React, Supabase, and PostgreSQL — unifying multiple boutiques into one cart with least-privilege RLS, validated order RPCs, service-role Edge Functions, and real-time order tracking.",
+      "A three-sided multi-tenant marketplace built with React, Supabase, and PostgreSQL — pairing an editorial Galleria storefront with one unified cross-store cart, shared cart-level tracking, least-privilege RLS, validated order RPCs, and service-role Edge Functions.",
     stack: [
       "React",
       "Supabase",
@@ -29,17 +29,22 @@ export const projects: Project[] = [
       {
         title: "Unified cross-store cart",
         description:
-          "Shoppers browse multiple boutique storefronts and drop items from different stores into a single cart.",
+          "Shoppers browse boutique storefronts in an editorial digital galleria and drop items from different houses into one bag for a single checkout.",
       },
       {
-        title: "Three-sided platform",
+        title: "Cart-level tracking",
         description:
-          "Customer shopping, retailer fulfilment, and mall administration each have dedicated flows.",
+          "One Cart Tracking ID and doorstep PIN cover every store order created at checkout, and a single lookup returns the cart summary alongside each store's fulfilment pipeline.",
+      },
+      {
+        title: "Galleria Editorial design system",
+        description:
+          "A warm parchment, oxblood, and ink visual language with editorial display type, monospaced labels, split auth gateways, and shared tokens spans the customer, retailer, and admin flows.",
       },
       {
         title: "Validated order RPCs",
         description:
-          "Order totals are recomputed server-side from catalog prices, tracking IDs and PINs are generated in PostgreSQL, and doorstep completion requires the customer's PIN with attempt lockout.",
+          "Order totals are recomputed server-side from catalog prices, tracking codes and PINs are persisted in PostgreSQL, and doorstep completion requires the customer's PIN with attempt lockout.",
       },
       {
         title: "Least-privilege tenant isolation",
@@ -54,13 +59,13 @@ export const projects: Project[] = [
       {
         title: "Real-time order tracking",
         description:
-          "Secure Tracking ID + phone-last-4 lookup and fulfilment status pipelines are powered by validated RPCs and Supabase Realtime.",
+          "Cart-level status, per-store parcel updates, and retailer fulfilment queues stay live through validated RPCs and Supabase Realtime.",
       },
     ],
     coverTheme: "marketplace",
     coverImage: "/images/projects/singlecart/landing.webp",
     coverAlt:
-      "SingleCart landing page with the headline One Unified Cart. Infinite Boutiques.",
+      "SingleCart editorial landing page with the headline One Unified Cart. Infinite Boutiques. over a warm parchment layout and curated product stage.",
     links: {
       demo: "https://singlecart.vercel.app/",
       github: "https://github.com/AbdullahZafar9/SingleCart",
@@ -68,26 +73,28 @@ export const projects: Project[] = [
     featured: true,
     caseStudy: {
       overview: [
-        "SingleCart is a three-sided multi-tenant e-commerce platform that brings multiple boutique storefronts under one digital mall. Shoppers fill a single cross-store cart and track doorstep delivery, retailers manage fulfilment from a dedicated panel, and mall administrators oversee the platform.",
-        "The build is centred on secure multi-tenancy: Supabase Auth, service-role Edge Functions, and role-based routes protect privileged flows, while PostgreSQL Row-Level Security, a restricted storefront view, and validated RPCs isolate tenant data and keep contact PII out of the browser. Real-time order updates are delivered through Supabase Realtime.",
+        "SingleCart is a three-sided multi-tenant e-commerce platform that brings multiple boutique storefronts under one digital galleria. Shoppers fill a single cross-store cart, check out once, and follow every store parcel from one shared Cart Tracking ID; retailers manage fulfilment from a dedicated panel, and mall administrators oversee the platform.",
+        "The experience is wrapped in a Galleria Editorial design system — warm parchment surfaces, oxblood and ink accents, editorial display typography, monospaced micro-labels, hairline geometry, and split auth gateways across the customer, retailer, and admin flows.",
+        "The build is centred on secure multi-tenancy: Supabase Auth, service-role Edge Functions, and role-based routes protect privileged flows, while PostgreSQL Row-Level Security, a restricted storefront view, and validated RPCs isolate tenant data and keep contact PII out of the browser. Cart-level tracking and fulfilment updates stream through Supabase Realtime.",
       ],
       role: {
         title: "Full-stack developer",
         summary:
-          "Built the platform's customer, retailer, and admin flows, its hardened Supabase data layer, and its real-time order pipeline.",
+          "Built the platform's customer, retailer, and admin experiences, its Galleria Editorial design system, its hardened Supabase data layer, and its cart-level real-time tracking pipeline.",
         responsibilities: [
-          "Engineered a three-sided multi-tenant e-commerce platform featuring a unified cross-store shopping cart architecture.",
+          "Engineered a three-sided multi-tenant e-commerce platform with an editorial Galleria storefront and a unified cross-store cart.",
+          "Designed the Galleria Editorial design system — parchment, oxblood, and ink tokens, editorial type, split auth gateways, and shared visual primitives — across all customer, retailer, and admin surfaces.",
           "Implemented Supabase Auth, role-based route guards, and service-role Edge Functions for admin-only provisioning, mobile-number sign-in, and mobile password reset.",
           "Designed PostgreSQL Row-Level Security policies, triggers, and a restricted public storefront view to isolate tenants and keep contact details private.",
-          "Built validated `SECURITY DEFINER` order RPCs that recompute totals server-side, generate tracking IDs and PINs, enforce status transitions, and lock PIN confirmation after repeated failures.",
-          "Developed real-time order tracking and fulfilment status pipelines using Supabase Realtime WebSockets.",
+          "Built validated `SECURITY DEFINER` order RPCs that recompute totals server-side, create per-store tracking references plus one shared cart-level tracking code and PIN per checkout, enforce status transitions, and lock PIN confirmation after repeated failures.",
+          "Developed cart-level real-time tracking and fulfilment status pipelines using Supabase Realtime WebSockets.",
         ],
       },
       architecture: [
         {
           layer: "Client",
           detail:
-            "React frontend with storefront, retailer, and mall-administration experiences.",
+            "React single-page app with a Galleria Editorial design system spanning the landing page, digital galleria directory, boutique storefronts, bag, checkout, tracking dossier, and role-guarded retailer and admin portals.",
         },
         {
           layer: "Auth & Edge Functions",
@@ -97,29 +104,34 @@ export const projects: Project[] = [
         {
           layer: "Data & isolation",
           detail:
-            "PostgreSQL with Row-Level Security, a least-privilege `public_shops` view, write-only application inserts, and validated RPCs for order creation, tracking, status updates, and PIN confirmation.",
+            "PostgreSQL with Row-Level Security, a least-privilege `public_shops` view, write-only application inserts, and validated RPCs for order creation, cart-level tracking, status updates, and PIN confirmation.",
         },
         {
           layer: "Real-time",
           detail:
-            "Supabase Realtime channels carry order and application updates to the retailer and admin panels.",
+            "Supabase Realtime channels carry order, fulfilment, and application updates to the tracking dossier, retailer console, and admin gateway.",
         },
       ],
       implementation: [
         {
-          title: "One cart across every boutique",
+          title: "Galleria Editorial storefront",
           description:
-            "Shopping is built around a single bag that spans the mall's storefronts, so items from different boutiques are checked out together rather than store by store.",
+            "The landing page, directory, boutique storefronts, bag, checkout, tracker, and role gateways share a warm parchment, oxblood, and ink system with editorial display type, monospaced labels, hairline geometry, and a shared `AuthShell` with custom monoline icons.",
         },
         {
-          title: "Role-aware panels",
+          title: "One bag across every boutique",
           description:
-            "Retailer and administrative areas are gated by role-based route protection, with dedicated provisioning, password recovery, and re-authentication flows for sensitive actions.",
+            "Shopping is built around a single bag that spans the mall's boutique storefronts, so pieces from different houses are checked out together rather than store by store.",
         },
         {
-          title: "Hardened order and tracking pipeline",
+          title: "Cart-level tracking and fulfilment pipeline",
           description:
-            "Orders are created through `create_order`, which recalculates totals from catalog prices and generates tracking IDs and PINs server-side. Customers look up status with Tracking ID + phone last four, and delivery confirmation uses `confirm_order_delivery` with a five-attempt lockout; retailers advance status through `update_order_status`.",
+            "Each checkout generates one Cart Tracking ID and a shared doorstep PIN across all of its per-store orders, while every store order keeps its own fulfilment reference. Shoppers look up a cart with Tracking ID plus phone last four to see an overall status and each store's parcel; `create_order`, `track_order`, `update_order_status`, and `confirm_order_delivery` validate inputs, recompute totals, enforce pipeline transitions, and lock PIN confirmation after five wrong attempts.",
+        },
+        {
+          title: "Role-aware editorial gateways",
+          description:
+            "Retailer and admin portals use split editorial sign-in screens and role-based route protection, with dedicated provisioning, password recovery, and re-authentication flows for sensitive actions.",
         },
         {
           title: "Private-by-default public surface",
@@ -136,12 +148,22 @@ export const projects: Project[] = [
         {
           title: "Database-validated RPC boundaries",
           rationale:
-            "Order creation, status transitions, tracking, and PIN confirmation go through `SECURITY DEFINER` functions that validate inputs, recompute prices, return minimal fields, and enforce pipeline transitions and lockouts.",
+            "Order creation, cart-level tracking, status transitions, and PIN confirmation go through `SECURITY DEFINER` functions that validate inputs, recompute prices, return minimal fields, and enforce pipeline transitions and lockouts.",
+        },
+        {
+          title: "Cart-level tracking key separate from per-store orders",
+          rationale:
+            "A checkout can split into several per-store orders, so each row keeps its own unique `tracking_id` while sharing a `cart_tracking_id` and doorstep PIN. That gives customers one code for the whole cart while retailers fulfil their parcel independently; legacy orders fall back to `tracking_id`, and `track_order` aggregates the cart.",
         },
         {
           title: "Service-role Edge Functions",
           rationale:
             "Identity lookups by mobile number and admin-only account provisioning need service-role access; running them in Edge Functions keeps that key off the client and lets public signup stay disabled.",
+        },
+        {
+          title: "Shared editorial design system",
+          rationale:
+            "A single token layer plus shared `AuthShell` and monoline icon primitives keep the Galleria Editorial language consistent across the customer mall, tracking dossier, retailer console, and admin gateway without duplicating layouts.",
         },
         {
           title: "Supabase as the backend",
@@ -152,57 +174,81 @@ export const projects: Project[] = [
       screenshots: [
         {
           src: "/images/projects/singlecart/landing.webp",
-          alt: "SingleCart landing page with the headline One Unified Cart. Infinite Boutiques.",
+          alt: "SingleCart editorial landing page with the headline One Unified Cart. Infinite Boutiques., warm parchment layout, and a curated product stage.",
           caption:
-            "Landing page — one unified cart spanning boutique storefronts.",
+            "Landing page — the Galleria Editorial entrance to the digital mall.",
           width: 1140,
           height: 838,
         },
         {
-          src: "/images/projects/singlecart/marketplace.webp",
-          alt: "SingleCart digital mall listing boutique stores with category filters and a search bar.",
+          src: "/images/projects/singlecart/mall-directory.webp",
+          alt: "SingleCart digital galleria directory with search, category filters, and featured boutique storefront cards.",
           caption:
-            "The digital mall — store directory with categories, search, and featured boutiques.",
+            "The digital galleria — searchable directory of boutique houses and categories.",
           width: 1140,
           height: 838,
         },
         {
           src: "/images/projects/singlecart/storefront.webp",
-          alt: "SingleCart boutique storefront showing the Kinetics Apparel Co. catalog with product cards and Add buttons.",
+          alt: "Kinetics Apparel Co. boutique storefront in SingleCart with an editorial brand header, category filters, and the store catalog.",
           caption:
-            "Boutique storefront — category filters and product catalog for a single merchant.",
+            "Boutique storefront — editorial brand masthead, category filters, and product catalog.",
           width: 1140,
           height: 838,
         },
         {
           src: "/images/projects/singlecart/cart.webp",
-          alt: "SingleCart slide-out cart drawer with a product, quantity stepper, and instant checkout button.",
+          alt: "SingleCart slide-out bag titled Your Bag with a product line item, quantity stepper, subtotal, and Proceed to Instant Checkout button.",
           caption:
-            "Unified cart — items from multiple boutiques stay in one bag.",
+            "Unified bag — items from multiple houses stay in one checkout.",
           width: 1140,
           height: 838,
         },
         {
           src: "/images/projects/singlecart/checkout.webp",
-          alt: "SingleCart cash-on-delivery checkout modal with recipient, phone, and delivery address fields.",
+          alt: "SingleCart Express Doorstep Checkout modal with recipient, phone, and delivery address fields, address presets, order total, and Place Order Now button.",
           caption:
-            "Doorstep checkout — cash-on-delivery details create per-store orders via validated RPCs.",
+            "Concierge checkout — cash-on-delivery details create per-store orders under one shared Cart Tracking ID.",
+          width: 1140,
+          height: 838,
+        },
+        {
+          src: "/images/projects/singlecart/tracker-lookup.webp",
+          alt: "SingleCart Live Parcel Tracker lookup modal asking for a Tracking ID and phone last 4 digits.",
+          caption:
+            "Private tracking lookup — Cart Tracking ID plus phone last four unlocks the parcel dossier.",
           width: 1140,
           height: 838,
         },
         {
           src: "/images/projects/singlecart/tracker-status.webp",
-          alt: "SingleCart order tracker showing a tracked order's status pipeline, items, and doorstep PIN confirmation form.",
+          alt: "SingleCart Live Parcel Tracker showing Confirmed status, a four-stage progress pipeline, due-at-doorstep total, and delivery details.",
           caption:
-            "Private order tracking — Tracking ID plus phone last four reveals safe status fields only.",
+            "Live parcel tracker — status pipeline and delivery dossier for a tracked order.",
+          width: 1140,
+          height: 838,
+        },
+        {
+          src: "/images/projects/singlecart/retailer-login.webp",
+          alt: "SingleCart Retailer Portal sign-in screen with a split editorial gateway panel, email or mobile field, and password field.",
+          caption:
+            "Retailer gateway — editorial split-screen sign-in for store operations.",
           width: 1140,
           height: 838,
         },
         {
           src: "/images/projects/singlecart/retailer-dashboard.webp",
-          alt: "SingleCart retailer operations dashboard with order metrics, incoming order cards, and fulfilment controls.",
+          alt: "SingleCart retailer operations console for Kinetics Apparel Co. in demo mode, showing order and revenue metrics, navigation tabs, date filters, and the incoming orders and fulfilment queue.",
           caption:
-            "Retailer operations — live order queue, catalog management, and fulfilment status actions.",
+            "Retailer operations — live fulfilment queue, catalog, reviews, and store banner management.",
+          width: 1140,
+          height: 838,
+        },
+        {
+          src: "/images/projects/singlecart/admin-login.webp",
+          alt: "SingleCart Mall Executive Portal sign-in screen with a split editorial gateway panel, admin email and password fields, and Access Command Center button.",
+          caption:
+            "Admin gateway — executive portal for provisioning stores and mall oversight.",
           width: 1140,
           height: 838,
         },

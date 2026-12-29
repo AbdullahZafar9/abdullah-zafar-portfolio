@@ -121,9 +121,9 @@ All content lives in typed data files under `src/data/`. Update these rather tha
    ```ts
    screenshots: [
      {
-       src: "/images/projects/singlecart/marketplace.webp",
-       alt: "SingleCart digital mall store directory",
-       caption: "The digital mall — store directory",
+       src: "/images/projects/singlecart/mall-directory.webp",
+       alt: "SingleCart digital galleria store directory",
+       caption: "The digital galleria — store directory with categories and search",
        width: 1140,
        height: 838,
      },
